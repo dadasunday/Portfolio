@@ -5,6 +5,7 @@ import { aboutParagraphs, certifications, contactInvite, contactLinks, heroIntro
 
 // The city is a large illustration, so its code loads only when someone opens it.
 const DataCity = lazy(() => import("./DataCity"));
+const City3D = lazy(() => import("./city3d/City3D")); // first version, reached only at #/city-3d
 
 const NAV_ITEMS = ["About", "Projects", "Skills", "Contact", "Data City"];
 
@@ -845,7 +846,7 @@ export default function SundayDadaPortfolio() {
   const readRoute = () => {
     const hash = window.location.hash.replace(/^#\/?/, "");
     // Old or mistyped links open the home page.
-    const known = hash === "city" || projects.some((project) => hash === `project/${project.id}`);
+    const known = hash === "city" || hash === "city-3d" || projects.some((project) => hash === `project/${project.id}`);
     return known ? hash : "home";
   };
   const [currentPage, setCurrentPage] = useState(readRoute);
@@ -900,9 +901,9 @@ export default function SundayDadaPortfolio() {
   return (
     <>
       <FontStyle />
-      {currentPage === "city" ? (
+      {currentPage === "city" || currentPage === "city-3d" ? (
         <Suspense fallback={<p role="status" className="min-h-screen flex items-center justify-center" style={{ background: "var(--primary-dark)", color: "#FFFFFF" }}>Opening Data City…</p>}>
-          <DataCity navigate={navigate} />
+          {currentPage === "city" ? <DataCity navigate={navigate} /> : <City3D navigate={navigate} />}
         </Suspense>
       ) : (
       <div className="min-h-screen" style={{ fontFamily: "'DM Sans', sans-serif" }}>

@@ -36,7 +36,7 @@ const byLine = [
 ];
 
 const rate = ([sales, margin]) => margin / sales;
-const withRates = (rows) => rows.map((row) => ({ name: row.name, before: rate(row[2025]), now: rate(row[2026]) }));
+const withRates = (rows) => rows.map((row) => ({ name: row.name, sales: row[2026][0], before: rate(row[2025]), now: rate(row[2026]) }));
 const tours = byLine[0];
 const [salesBefore, marginBefore] = tours[2025];
 const [salesNow, marginNow] = tours[2026];
