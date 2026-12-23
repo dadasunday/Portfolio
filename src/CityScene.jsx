@@ -550,6 +550,7 @@ const CityScene = React.memo(function CityScene({ night = false }) {
         <path d="M832 495h52v46h-52zM948 495h52v46h-52z" fill="#A9CFCB" stroke="#E9D7C8" strokeWidth="4" />
         <path d="M900 571v-39a17 17 0 0 1 34 0v39z" fill="#465A6B" />
         <path d="M805 571h224v10H805z" fill="#EBD9C8" />
+        <circle cx="917" cy="461" r="12" fill="#FFFFFF" stroke="#D2BDAD" strokeWidth="2" /><path d="M917 454v14m-7-7h14" stroke="#C4553F" strokeWidth="5" />
         <rect x="844" y="438" width="12" height="26" fill="#C58A74" /><rect x="841" y="434" width="18" height="6" rx="2" fill="#A96F5B" />
         <g fill="#FFFFFF"><circle className="city-smoke" cx="850" cy="428" r="5" /><circle className="city-smoke city-smoke-b" cx="850" cy="428" r="5" /></g>
       </g>

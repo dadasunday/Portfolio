@@ -29,7 +29,7 @@ function keyProject(project) {
   const { title, line, note, link } = project.resume;
   const extras = [
     note ? ` <em>(${esc(note)})</em>` : "",
-    link ? ` <a href="${esc(project.powerBiEmbed)}">${esc(link)}</a>` : "",
+    link ? ` <a href="${esc(project.powerBiEmbed || `${person.portfolio}#/project/${project.id}`)}">${esc(link)}</a>` : "",
   ].join("");
   return `  <li><strong>${esc(title)}</strong> — ${esc(line)}${extras}</li>`;
 }

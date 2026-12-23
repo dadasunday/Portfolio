@@ -7,13 +7,18 @@
 
 import { cap, num, spell } from "./format.js";
 
+// The public Power BI links need a Power BI Pro licence. On 2026-12-22 both returned
+// "PowerBINotLicensedException" and showed visitors an error. Set this to true once they
+// open again; until then the site shows recordings and screenshots instead.
+export const dashboardsOnline = false;
+
 // ── 1. Executive Analytics Suite ──
 const s = {
   users: "300+",
   units: 4, // business units
   slowLoad: 10, // seconds, before tuning
   fastLoad: 2, // seconds, "sub-2"
-  faster: "50%",
+  loadCut: "80%", // 10 s to under 2 s cuts the wait by more than 80%
   rows: 2, // million rows in the slow measure's table scan
   pipeline: 8, // $M pipeline managed from the dashboard
 };
@@ -25,7 +30,7 @@ export const suite = {
   thumbnail: "Suite_Executive_Overview.svg",
   industry: "Cross-Industry",
   hook: `How I built a BI environment that ${s.users} users — including C-suite — actually trust.`,
-  metrics: `Sub-${s.fastLoad}s queries · ${s.faster} faster · $${s.pipeline}M+ impact`,
+  metrics: `Sub-${s.fastLoad}s queries · ${s.loadCut}+ less load time · $${s.pipeline}M+ impact`,
   disclaimer: "Built under NDA — wireframes shown in place of live dashboards to protect client data.",
   overview: `A mid-size enterprise client needed a unified BI environment that could serve everyone from analysts to C-suite — with trusted data, fast dashboards, and self-service capability. The existing setup was fragmented: teams ran their own reports, numbers didn't match across departments, and executives waited weeks for updates that were often contradictory. Leadership was making multi-million dollar decisions based on spreadsheets that nobody could verify. I was brought in to design and deliver the end-to-end solution — from data modeling to dashboard deployment — that would become the single source of truth for the entire organization.`,
   tools: ["Power BI (Desktop & Service)", "DAX (Advanced — CALCULATE, time intelligence, iterator functions)", "Power Query (M)", "Row-Level Security", "Star & Snowflake Schema Design"],
@@ -40,7 +45,7 @@ export const suite = {
     {
       title: `Dashboard took ${s.slowLoad} seconds to load — leadership stopped using it`,
       problem: `A critical dashboard was taking ${s.slowLoad} seconds to load. Leadership abandoned it entirely, and an $${s.pipeline}M pipeline started being managed on gut feeling instead of data. The root cause wasn't the data or the visuals — it was a single DAX measure doing a full table scan on ${s.rows} million rows every refresh, using FILTER() + EARLIER() which forced row-by-row evaluation on the slow, single-threaded Formula Engine instead of the fast, parallel Storage Engine.`,
-      solution: `I used DAX Studio + Performance Analyzer to pinpoint the bottleneck, then ran VertiPaq Analyzer and found a Notes column with 500K unique values eating 200MB of memory — removed it. Replaced iterators with aggregators (SUMX loops to simple SUM where row context wasn't needed). Used VAR caching to eliminate a measure calculating the same value 4 times. Reduced cardinality by rounding a datetime column from 1.4M unique timestamps to 365 date-only values, improving compression by 80%. Finally, cleaned the model — removed bidirectional relationships, collapsed snowflake to star schema, and hid 30+ unused columns. Result: ${s.slowLoad} seconds down to sub-${s.fastLoad} seconds — over ${s.faster} faster.`,
+      solution: `I used DAX Studio + Performance Analyzer to pinpoint the bottleneck, then ran VertiPaq Analyzer and found a Notes column with 500K unique values eating 200MB of memory — removed it. Replaced iterators with aggregators (SUMX loops to simple SUM where row context wasn't needed). Used VAR caching to eliminate a measure calculating the same value 4 times. Reduced cardinality by rounding a datetime column from 1.4M unique timestamps to 365 date-only values, improving compression by 80%. Finally, cleaned the model — removed bidirectional relationships, collapsed snowflake to star schema, and hid 30+ unused columns. Result: ${s.slowLoad} seconds down to sub-${s.fastLoad} seconds — over ${s.loadCut} less load time.`,
       learning: "Anyone can build a dashboard, but if it takes more than 3 seconds to load, nobody will use it. Performance isn't a nice-to-have — it's the difference between a dashboard that drives decisions and one that collects dust. The key insight: understand which DAX engine your measures run on. The moment you force everything into the Formula Engine, you've lost."
     },
     {
@@ -56,16 +61,16 @@ export const suite = {
     { step: "DAX Development & Optimization", desc: "Wrote measures for all core KPIs using best practices (variables, CALCULATE patterns, avoiding nested iterators). Tested with DAX Studio and Performance Analyzer.", screenshot: "Illustrative DAX measure design", image: "Suite_DAX_Playbook.svg" },
     { step: "Row-Level Security & Governance", desc: "Implemented dynamic RLS tied to organizational hierarchy so each user sees only their scope. Set up deployment pipelines and workspace governance.", screenshot: "Illustrative access and governance flow", image: "Suite_Access_Governance.svg" },
     { step: "Dashboard Design & User Enablement", desc: "Built executive summary pages with drill-through to departmental detail. Created reusable templates and documentation to enable self-service.", screenshot: "NDA-safe executive dashboard concept", image: "Suite_Executive_Overview.svg" },
-    { step: "Performance Tuning & Deployment", desc: `Used DAX Studio, Performance Analyzer, and VertiPaq Analyzer to diagnose a ${s.slowLoad}-second load time. Removed high-cardinality columns, replaced iterators with aggregators, applied VAR caching, reduced datetime cardinality by 99.97%, collapsed snowflake to star schema, and achieved sub-${s.fastLoad}-second response times — over ${s.faster} faster.`, screenshot: "Illustrative performance tuning flow", image: "Suite_Performance_Tuning.svg" }
+    { step: "Performance Tuning & Deployment", desc: `Used DAX Studio, Performance Analyzer, and VertiPaq Analyzer to diagnose a ${s.slowLoad}-second load time. Removed high-cardinality columns, replaced iterators with aggregators, applied VAR caching, reduced datetime cardinality by 99.97%, collapsed snowflake to star schema, and achieved sub-${s.fastLoad}-second response times — over ${s.loadCut} less load time.`, screenshot: "Illustrative performance tuning flow", image: "Suite_Performance_Tuning.svg" }
   ],
   takeaways: [
-    { title: "Know which engine your DAX runs on", desc: `The biggest win came from understanding that DAX runs on two engines — the fast, parallel Storage Engine and the slow, single-threaded Formula Engine. One FILTER() + EARLIER() pattern forced ${s.rows} million rows through the slow engine. Replacing it, combined with cardinality reduction and model cleanup, took load times from ${s.slowLoad} seconds to sub-${s.fastLoad} seconds — over ${s.faster} faster.` },
+    { title: "Know which engine your DAX runs on", desc: `The biggest win came from understanding that DAX runs on two engines — the fast, parallel Storage Engine and the slow, single-threaded Formula Engine. One FILTER() + EARLIER() pattern forced ${s.rows} million rows through the slow engine. Replacing it, combined with cardinality reduction and model cleanup, took load times from ${s.slowLoad} seconds to sub-${s.fastLoad} seconds — over ${s.loadCut} less load time.` },
     { title: "Governance enables trust", desc: "RLS and consistent definitions gave leadership the confidence to act on the data. When executives know the numbers are real, decisions happen faster — and that's the whole point of BI." },
     { title: "Self-service requires design, not just access", desc: "Intuitive navigation and documentation mattered more than raw features. The teams that adopted self-service fastest were the ones with the clearest drill-through paths and the best tooltips." }
   ],
   metricBoxes: [
     { value: `Sub-${s.fastLoad}s`, label: "Query Response Time" },
-    { value: s.faster, label: "Faster Performance" },
+    { value: `${s.loadCut}+`, label: "Less Load Time" },
     { value: s.users, label: "Users Served" },
     { value: `$${s.pipeline}M+`, label: "Decisions Impacted" }
   ],
@@ -175,21 +180,24 @@ const h = {
   case2: { bedDays: 292, benefit: "$523K", cost: "$250K", roi: "109%" }, // pathway standardization
 };
 
+// A practice project. Every place that shows it must say so: no hospital commissioned it,
+// and the savings are modelled scenarios, not results.
 export const hospital = {
   id: 3,
+  disclaimer: "Practice project using a public Kaggle dataset, not work for a real hospital. The savings and ROI figures are modelled scenarios, not results.",
   title: "Hospital Length of Stay — Performance Analytics & ROI Modeling",
   facts: h,
   thumbnail: "LOS Performance Dashboard.gif",
   industry: "Healthcare",
-  hook: `Average LOS rose ${h.losRise} over three years with no organic efficiency gains — leadership needed data to act.`,
-  metrics: `${h.billing} billing · ${h.admissions} admissions · ${h.avgLos}-day avg LOS · ${h.case1.benefit} projected savings`,
-  overview: `A hospital system was struggling with rising patient Length of Stay (LOS) and no analytical framework to understand what was driving it or where to intervene. Average LOS had climbed from 14.9 days in 2021 to 16.0 days by 2023 — a ${h.losRise} increase — while total bed-days grew 6.6% against only a 6.2% rise in admissions, meaning the hospital was consuming more capacity per patient over time with no organic efficiency improvement. Leadership had basic operational dashboards but no way to analyze LOS by medical condition, gender, treatment type, or cost drivers — and no framework for quantifying the financial impact of potential interventions. I was brought in to build the full analytics layer: a multi-page interactive Power BI dashboard with year/quarter slicers, QoQ trend analysis across ${h.kpis} KPIs, condition-gender breakdowns, treatment cost distribution, and two fully modeled ROI business cases for executive presentation — one for hospital-wide predictive discharge planning (${h.case1.benefit} annual benefit, ${h.case1.roi} ROI) and one for condition-gender pathway standardization (${h.case2.benefit} annual benefit, ${h.case2.roi} ROI).`,
+  hook: `A practice project on public Kaggle data: average length of stay rose ${h.losRise}, so where would you act first?`,
+  metrics: `${h.billing} billing · ${h.admissions} admissions · ${h.avgLos}-day avg LOS · ${h.case1.benefit} modelled savings`,
+  overview: `I used a public Kaggle dataset to practise a question hospitals face: what drives patient Length of Stay (LOS), and where would you intervene? In this data, average LOS climbed from 14.9 days in 2021 to 16.0 days by 2023 — a ${h.losRise} increase — while total bed-days grew 6.6% against only a 6.2% rise in admissions, meaning more capacity used per patient over time. I built the full analytics layer as I would for a client: a multi-page interactive Power BI dashboard with year/quarter slicers, QoQ trend analysis across ${h.kpis} KPIs, condition-gender breakdowns, treatment cost distribution, and two modelled ROI business cases — one for hospital-wide predictive discharge planning (${h.case1.benefit} annual benefit, ${h.case1.roi} ROI) and one for condition-gender pathway standardization (${h.case2.benefit} annual benefit, ${h.case2.roi} ROI).`,
   tools: ["Power BI (Desktop & Service)", "DAX (Advanced — time intelligence, QoQ calculations, iterator functions)", "Power Query (M)", "Star Schema Design", "Python (data profiling)", "Excel (ROI modeling)"],
-  dataContext: `Single CSV dataset of ${h.admissions} patient records spanning July 2021 to July 2024, containing Patient ID, demographics (DOB, Gender), Medical Condition (${h.conditions} unique conditions), Treatment type (${h.treatments} unique treatments), Admit/Discharge dates, and Bill Amount. Required calculated columns for LOS (date difference), Year-Quarter extraction, and Avg Bill per LOS Day. Analysis revealed high-cost treatments (Chemotherapy, Radiation Therapy, Surgery, Dialysis, Antiviral Drugs, Ventilation) representing just ${h.highCostShare} of admissions yet generating ${h.highCostBilling} of total billing at ${h.highCostDayRate}/bed-day — 215.4% higher than the ${h.avgDayRate} hospital-wide average.`,
+  dataContext: `A public Kaggle dataset: one CSV of ${h.admissions} patient records spanning July 2021 to July 2024, containing Patient ID, demographics (DOB, Gender), Medical Condition (${h.conditions} unique conditions), Treatment type (${h.treatments} unique treatments), Admit/Discharge dates, and Bill Amount. Required calculated columns for LOS (date difference), Year-Quarter extraction, and Avg Bill per LOS Day. Analysis revealed high-cost treatments (Chemotherapy, Radiation Therapy, Surgery, Dialysis, Antiviral Drugs, Ventilation) representing just ${h.highCostShare} of admissions yet generating ${h.highCostBilling} of total billing at ${h.highCostDayRate}/bed-day — 215.4% higher than the ${h.avgDayRate} hospital-wide average.`,
   challenges: [
     {
       title: "No analytical framework for LOS optimization",
-      problem: "The hospital had basic admission and discharge tracking but no way to segment LOS by condition, gender, treatment, or cost — and no framework for identifying where excess bed-days were being consumed.",
+      problem: "The raw data only records admissions and discharges. It does not show LOS by condition, gender, treatment, or cost, or where the extra bed-days go.",
       solution: `I built a multi-dimensional analytical model with calculated measures for Avg LOS, Total Bill, Avg Bill/LOS Day, Total Admissions, and Total Bed-Days — each with QoQ trend calculations. A year slicer (${h.slicerYears}) enabled period-over-period comparison across all dimensions.`,
       learning: `The most impactful insight came from the simplest calculation: Avg Bill per LOS Day revealed that ${h.highCostShare} of admissions generated ${h.highCostBilling} of billing, immediately identifying the highest-value intervention targets.`
     },
@@ -197,13 +205,13 @@ export const hospital = {
       title: "Gender-based LOS disparities hidden in aggregate numbers",
       problem: `Hospital-wide Avg LOS masked significant variation at the condition-gender level. Aggregate metrics showed a stable ${h.avgLos}-day average, but drilling down revealed male Fracture patients staying ${h.fractureGap} longer than females (21.6 vs 15.6 days) and male Skin Infection patients staying 34.5% longer (19.3 vs 15.1 days).`,
       solution: `I built a condition-by-gender bar chart with dual-axis overlay showing both Avg LOS bars and QoQ percentage trend lines for each sub-KPI. This visualization immediately surfaced the ${h.disparityCount} condition-gender combinations where disparity exceeded ${h.disparityDays} days.`,
-      learning: "Aggregation hides the story. The hospital-wide average was stable and unremarkable — the condition-gender drill-down revealed actionable disparities that nobody had seen before."
+      learning: "Aggregation hides the story. The hospital-wide average was stable and unremarkable — the condition-gender drill-down revealed the differences worth acting on."
     },
     {
       title: "Translating analytics into executive-ready ROI cases",
-      problem: "Leadership needed more than charts — they needed financially modeled business cases with implementation costs, projected savings, and ROI percentages to justify investment in discharge planning and clinical pathway standardization.",
+      problem: "Charts alone rarely win a budget. I wanted to practise turning findings into business cases, with assumed implementation costs, modelled savings, and ROI.",
       solution: `I developed two fully modeled ROI cases: Case 1 (Predictive Discharge Planning) projected freeing 610 bed-days/year through a ${h.case1.reduction}-day hospital-wide LOS reduction, yielding ${h.case1.benefit} annual benefit against ${h.case1.cost} implementation cost (${h.case1.roi} ROI). Case 2 (Condition-Gender Pathway Standardization) targeted ${h.case2.bedDays} freed bed-days from the top disparity conditions, yielding ${h.case2.benefit} against ${h.case2.cost} implementation (${h.case2.roi} ROI).`,
-      learning: "The ROI model was more persuasive than any dashboard page. Executives don't fund insights — they fund projected returns with clear payback timelines."
+      learning: "A business case needs its assumptions in plain view. The costs and savings here are my own estimates, so a real hospital would replace them with its own figures."
     }
   ],
   walkthrough: [
@@ -216,21 +224,22 @@ export const hospital = {
   ],
   takeaways: [
     { title: "Aggregation hides the story — always drill down", desc: `The hospital-wide ${h.avgLos}-day average LOS looked stable and unremarkable. But drilling into condition-gender combinations revealed that male Fracture patients stayed ${h.fractureGap} longer than females and the top ${h.topConditions} conditions consumed 22% of total bed-days. The actionable insights were two levels below the headline number.` },
-    { title: "Cost per bed-day is the metric that moves executives", desc: `Avg Bill per LOS Day (${h.avgDayRate} hospital-wide vs ${h.highCostDayRate} for high-cost treatments) was the single metric that shifted the conversation from 'we have a length of stay problem' to 'we have a $373K cost avoidance opportunity.' Translating clinical metrics into financial language is what gets projects funded.` },
-    { title: "Two business cases are stronger than one", desc: `Presenting both a high-investment/high-return option (Case 1: ${h.case1.benefit}, ${h.case1.roi} ROI) and a lower-cost entry point (Case 2: ${h.case2.benefit}, ${h.case2.roi} ROI) gave leadership flexibility. They could start with Case 2 to build confidence, then scale to Case 1 — rather than facing an all-or-nothing decision.` }
+    { title: "Cost per bed-day turns a clinical measure into money", desc: `Avg Bill per LOS Day (${h.avgDayRate} hospital-wide vs ${h.highCostDayRate} for high-cost treatments) turns 'length of stay is rising' into a modelled $373K cost-avoidance opportunity. Putting clinical measures into financial terms makes the options easier to compare.` },
+    { title: "Two business cases are stronger than one", desc: `Presenting both a high-investment/high-return option (Case 1: ${h.case1.benefit}, ${h.case1.roi} ROI) and a lower-cost entry point (Case 2: ${h.case2.benefit}, ${h.case2.roi} ROI) gives a decision-maker a choice: start with Case 2 to build confidence, then scale to Case 1, rather than face an all-or-nothing decision.` }
   ],
   metricBoxes: [
     { value: h.billing, label: "Total Billing Analyzed" },
     { value: h.admissions, label: "Patient Admissions" },
     { value: `${h.avgLos} days`, label: "Avg Length of Stay" },
-    { value: h.case1.benefit, label: "Projected Annual Savings" },
-    { value: h.case1.roi, label: "ROI (Case 1)" }
+    { value: h.case1.benefit, label: "Modelled Annual Savings" },
+    { value: h.case1.roi, label: "Modelled ROI (Case 1)" }
   ],
-  powerBiEmbed: "https://app.fabric.microsoft.com/view?r=eyJrIjoiMGJjNGZmOTEtMGY4MS00MzA2LWI5MmQtMDMzODkzOTkzNTI2IiwidCI6IjRkMTYxZjExLTQ2MzAtNDE1Zi1iMWI0LTg5YWM3MmNlYzk5NyJ9",
+  powerBiEmbed: dashboardsOnline && "https://app.fabric.microsoft.com/view?r=eyJrIjoiMGJjNGZmOTEtMGY4MS00MzA2LWI5MmQtMDMzODkzOTkzNTI2IiwidCI6IjRkMTYxZjExLTQ2MzAtNDE1Zi1iMWI0LTg5YWM3MmNlYzk5NyJ9",
   resume: {
     title: "Hospital LOS Analytics",
-    line: `Performance dashboard with ROI modeling across ${h.admissions} admissions. Condition-gender LOS analysis and a discharge-planning case projecting ${h.case1.benefit} in annual savings (${h.case1.roi} ROI).`,
-    link: "View Live Dashboard",
+    note: "practice project on public Kaggle data",
+    line: `Power BI dashboard on ${h.admissions} admissions, with length-of-stay analysis by condition and gender and a modelled discharge-planning case (${h.case1.benefit} a year, ${h.case1.roi} ROI).`,
+    link: dashboardsOnline ? "View Live Dashboard" : "View Case Study",
   },
 };
 
@@ -246,15 +255,17 @@ const p = {
 };
 const compliance = `${Math.round(p.compliance)}%`;
 
+// A practice project: the brief is the Power Up Challenge and the school is made up.
 export const parking = {
   id: 4,
+  disclaimer: "Practice project, built for the Power Up Challenge, a Power Platform training programme. The school is made up and the data is sample data.",
   title: "Parking Management System",
   facts: p,
   thumbnail: "Canvas-App Home Page.png",
   industry: "Education",
-  hook: "A high school's parking lot was chaos — no one knew who had permission to park and who didn't.",
+  hook: "A practice project for the Power Up Challenge: a school parking lot where no one knows who has permission to park.",
   metrics: `${p.inspections} inspections · ${compliance} compliance · ${p.spaces} spaces managed`,
-  overview: `Belson School had a growing parking problem. Teachers complained about unavailable spaces, visitors parked without authorization, and the leadership team had no way to understand who was actually using the lot. Complaints were mounting, but there was no data — just frustration. The school needed a system that would let staff and visitors request parking daily, allow inspectors to verify compliance on the ground, and give administrators a clear picture of parking usage and unauthorized access. I designed and delivered a complete Power Platform solution: a model-driven app for administrative review and parking requests, a tablet-ready canvas app for field inspections, automated email confirmations via Power Automate, and a Power BI report that revealed an ${compliance} compliance rate — meaning nearly 12% of parked vehicles had no valid request on file.`,
+  overview: `The challenge brief describes a made-up school with a growing parking problem: staff cannot find spaces, visitors park without permission, and no one has data on who uses the lot. The school needs a system that would let staff and visitors request parking daily, allow inspectors to verify compliance on the ground, and give administrators a clear picture of parking usage and unauthorized access. I designed and delivered a complete Power Platform solution: a model-driven app for administrative review and parking requests, a tablet-ready canvas app for field inspections, automated email confirmations via Power Automate, and a Power BI report that revealed an ${compliance} compliance rate — meaning nearly 12% of inspections in the sample data had no valid request.`,
   tools: ["Power Apps (Canvas & Model-Driven)", "Power Automate", "Dataverse", "Power BI", "DAX"],
   dataContext: `${cap(spell(p.tables))} Dataverse tables — Vehicles, Parking Requests, and Parking Inspections — formed the data backbone. Vehicle records included make, model, and owner email. Parking requests tracked which vehicle requested access on which date. Inspections logged every vehicle found in the lot during the daily 5 PM sweep. The key analytical challenge was joining inspections to requests to determine which parked vehicles actually had permission — requiring a calculated column and careful relationship management through ${p.guidLength}-character GUIDs across tables.`,
   challenges: [
@@ -287,7 +298,7 @@ export const parking = {
     { step: "Drill-Through for Vehicle Detail", desc: "Added a drill-through page that activates when a user clicks on a specific vehicle in the matrix. The drill-through displays the vehicle's total inspections, valid request percentage, a full history of every inspection record with timestamps, and a direct link back to the model-driven app record — giving administrators complete visibility into any vehicle's parking compliance at a glance.", screenshot: "Parking Drillthrough", image: "Parking Drillthrough.png" }
   ],
   takeaways: [
-    { title: "One calculated column can unlock the entire story", desc: "The isRequested flag was a simple piece of logic, but it transformed raw inspection data into an actionable compliance metric. Without it, the report would have been a list of vehicles — with it, leadership could see exactly where enforcement was failing." },
+    { title: "One calculated column can unlock the entire story", desc: "The isRequested flag was a simple piece of logic, but it transformed raw inspection data into an actionable compliance metric. Without it, the report would have been a list of vehicles — with it, the report shows exactly where parking rules are not being followed." },
     { title: "The Power Platform is greater than the sum of its parts", desc: "This project used Dataverse, Power Apps (both canvas and model-driven), Power Automate, and Power BI as a unified solution. Each component handled what it does best — and the integration between them was seamless because they share the same data layer." },
     { title: "Design for the person holding the tablet", desc: "The canvas app's success came from smart defaults and minimal required input. The inspector could log a vehicle in seconds because the date, hour, and minute were pre-filled. Reducing friction in field apps directly improves data quality." }
   ],
@@ -297,7 +308,7 @@ export const parking = {
     { value: String(p.unauthorized), label: "Unauthorized Vehicles" },
     { value: String(p.spaces), label: "Parking Spaces Managed" }
   ],
-  powerBiEmbed: "https://app.powerbi.com/view?r=eyJrIjoiMDZjMzc1ODctNzcyMS00ZTQ3LWFhM2ItN2Q2MTRmYmQ0NjA2IiwidCI6IjRkMTYxZjExLTQ2MzAtNDE1Zi1iMWI0LTg5YWM3MmNlYzk5NyJ9"
+  powerBiEmbed: dashboardsOnline && "https://app.powerbi.com/view?r=eyJrIjoiMDZjMzc1ODctNzcyMS00ZTQ3LWFhM2ItN2Q2MTRmYmQ0NjA2IiwidCI6IjRkMTYxZjExLTQ2MzAtNDE1Zi1iMWI0LTg5YWM3MmNlYzk5NyJ9"
 };
 
 export const projects = [suite, meridian, hospital, parking];

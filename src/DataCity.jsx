@@ -1,13 +1,21 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import CityScene, { PlacePostcard, TOWER_FLOOR_COLORS } from "./CityScene";
+import LiveCase from "./LiveCase";
 import { skillFloors } from "./cityPlaces";
-import { projects } from "./data/projects";
+import { dashboardsOnline, projects } from "./data/projects";
 import { aboutIntro, certifications, contactInvite, contactLinks, education, person, roleYears, roles, skillGroups, stats } from "./data/profile";
 import "./DataCity.css";
 
 const BASE = import.meta.env.BASE_URL;
 const RESUME = `${BASE}${person.resumePdf}`;
 const START = { x: 594, y: 451 };
+
+// The 60-second tour: the places and floors that show the most in the least time.
+const TOUR = [
+  { place: "meridian", floor: "case", title: "Solve a real business question" },
+  { place: "hospital", floor: "dashboard", title: dashboardsOnline ? "Try a working Power BI dashboard" : "Watch a Power BI dashboard in use" },
+  { place: "contact", floor: "gate", title: "Take my résumé, or say hello" },
+];
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -159,14 +167,37 @@ function Metrics({ items, compact = false }) {
   );
 }
 
+function DashboardFloor({ project }) {
+  return (
+    <>
+      <p className="tower-text">{project.disclaimer}</p>
+      {project.powerBiEmbed ? (
+        <>
+          <iframe className="tower-dashboard" title={`${project.title}: live Power BI dashboard`} src={project.powerBiEmbed} loading="lazy" allowFullScreen />
+          <a className="tower-cta" href={project.powerBiEmbed} {...externalLink(true)}>Open it full screen <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
+        </>
+      ) : (
+        <>
+          <img className="tower-recording" src={`${BASE}${project.thumbnail}`} alt="Recording of the Power BI dashboard being filtered and explored" />
+          <p className="case-note">This is a recording of the Power BI dashboard.</p>
+        </>
+      )}
+    </>
+  );
+}
+
 function projectFloors(destination, navigate) {
   const { project } = destination;
   const open = () => navigate(`project/${project.id}`);
   const lesson = project.takeaways?.[0];
-  return [
-    { key: "lobby", number: "G", name: "Lobby", sub: "Project room", title: "Project room", art: true, render: () => <ProjectLobby destination={destination} onOpen={open} /> },
+  const tryIt = [];
+  if (destination.id === "meridian") tryIt.push({ key: "case", name: "Live case", sub: "Solve it yourself", title: "Live case", color: "#6FB7C8", tall: true, render: () => <LiveCase openCase={open} />, plain: true });
+  if (destination.id === "hospital") tryIt.push({ key: "dashboard", name: dashboardsOnline ? "Live dashboard" : "Dashboard", sub: "Power BI", title: dashboardsOnline ? "Try the dashboard" : "See the dashboard", color: "#6FB7C8", tall: true, render: () => <DashboardFloor project={project} /> });
+  const floors = [
+    { key: "lobby", name: "Lobby", sub: "Project room", title: "Project room", art: true, render: () => <ProjectLobby destination={destination} onOpen={open} /> },
+    ...tryIt,
     {
-      key: "problem", number: "1", name: "The problem", sub: `${project.challenges.length} challenges`, title: "What was getting in the way", color: "#D78972",
+      key: "problem", name: "The problem", sub: `${project.challenges.length} challenges`, title: "What was getting in the way", color: "#D78972",
       render: () => (
         <ul className="tower-cards">
           {project.challenges.map((challenge) => <li key={challenge.title}><strong>{challenge.title}</strong><span>{firstSentence(challenge.problem)}</span></li>)}
@@ -174,7 +205,7 @@ function projectFloors(destination, navigate) {
       ),
     },
     {
-      key: "process", number: "2", name: "The process", sub: `${project.walkthrough.length} steps`, title: "How the work was done", color: "#73A78E",
+      key: "process", name: "The process", sub: `${project.walkthrough.length} steps`, title: "How the work was done", color: "#73A78E",
       render: () => (
         <ol className="tower-steps">
           {project.walkthrough.map((step, index) => <li key={step.step}><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{step.step}</li>)}
@@ -182,7 +213,7 @@ function projectFloors(destination, navigate) {
       ),
     },
     {
-      key: "outcome", number: "3", name: "The outcome", sub: "Results & lessons", title: "What it delivered", color: "#E3B65A",
+      key: "outcome", name: "The outcome", sub: "Results & lessons", title: "What it delivered", color: "#E3B65A",
       render: () => (
         <>
           <Metrics items={project.metricBoxes} />
@@ -192,6 +223,7 @@ function projectFloors(destination, navigate) {
       ),
     },
   ];
+  return floors.map((floor, index) => ({ ...floor, number: index ? String(index) : "G" }));
 }
 
 function skillsFloors() {
@@ -340,7 +372,7 @@ function CityTower({ destination, floors, startFloor }) {
   }
 
   return (
-    <div ref={tower} className={`city-tower${single ? " is-single" : ""}`} style={{ "--tower-accent": destination.accent }}>
+    <div ref={tower} className={`city-tower${single ? " is-single" : ""}${floor.tall ? " is-tall" : ""}`} style={{ "--tower-accent": destination.accent }}>
       {!single && (
         <div className="city-tower-shaft">
           <p className="city-tower-shaft-title" aria-hidden="true">ELEVATOR</p>
@@ -365,7 +397,7 @@ function CityTower({ destination, floors, startFloor }) {
         )}
         <div className={`city-tower-stage${moving ? " is-moving" : ""}`} style={{ "--floor-color": floor.color || destination.accent }}>
           <div key={floor.key} ref={content} className={`city-tower-content${floor.art ? " is-art" : ""}`} tabIndex={-1} role="group" aria-label={`${floorPlace(floor)}: ${floor.title}`}>
-            {floor.art ? floor.render() : (
+            {floor.art ? floor.render() : floor.plain ? <div className="tower-board">{floor.render()}</div> : (
               <FloorBoard kicker={floor.kicker || `${floorPlace(floor)} · ${floor.name}`} title={floor.title} aside={floor.aside}>
                 {floor.render({ floors, goTo, current: shown })}
               </FloorBoard>
@@ -402,6 +434,7 @@ export default function DataCity({ navigate }) {
   const [journey, setJourney] = useState(null);
   // One switch: night darkens both the page and the city.
   const [night, setNight] = useState(false);
+  const [tourStop, setTourStop] = useState(null);
   const mapViewport = useRef(null);
   const mapContent = useRef(null);
   const traveler = useRef(null);
@@ -414,8 +447,9 @@ export default function DataCity({ navigate }) {
   const destinations = [
     { id: "meridian", kind: "project", project: projects.find((project) => project.id === 2), label: "Meridian House", short: "Meridian", number: "01", description: "Fabric & executive reporting", arrival: { x: 316, y: 329 }, accent: "#73A999" },
     { id: "analytics", kind: "project", project: projects.find((project) => project.id === 1), label: "Analytics Studio", short: "Analytics", number: "02", description: "Power BI & semantic modeling", arrival: { x: 876, y: 315 }, accent: "#D18B70" },
+    { id: "hospital", kind: "project", project: projects.find((project) => project.id === 3), label: "Hospital", short: "the hospital", number: "03", description: "Power BI dashboard & analysis", arrival: { x: 914, y: 609 }, accent: "#8C86A6" },
     {
-      id: "skills", kind: "place", label: "Skills Tower", short: "the tower", number: "03", description: "Skills & credentials", arrival: { x: 606, y: 264 }, accent: "#386F70",
+      id: "skills", kind: "place", label: "Skills Tower", short: "the tower", number: "04", description: "Skills & credentials", arrival: { x: 606, y: 264 }, accent: "#386F70",
       detail: {
         type: "Skills & credentials", heading: `${skillGroups.length} skill groups, ${skillCount} skills, ${certifications.length} Microsoft credentials`,
         text: "Ride the elevator through the tools I use every day, from semantic models and DAX to Fabric, Power Apps and automation.",
@@ -424,7 +458,7 @@ export default function DataCity({ navigate }) {
       },
     },
     {
-      id: "career", kind: "place", label: "Career Center", short: "the center", number: "04", description: "About me & experience", arrival: { x: 270, y: 602 }, accent: "#D4976B",
+      id: "career", kind: "place", label: "Career Center", short: "the center", number: "05", description: "About me & experience", arrival: { x: 270, y: 602 }, accent: "#D4976B",
       detail: {
         type: "About & experience", heading: `${roles.length} roles since ${roleYears(roles[0]).slice(0, 4)}, from ${roles[0].title} to ${roles[roles.length - 1].title}`,
         text: "Each floor is a step in my career, from ETL work in Lagos to Power BI development in Canada. My education is in the foundations.",
@@ -433,7 +467,7 @@ export default function DataCity({ navigate }) {
       },
     },
     {
-      id: "contact", kind: "place", label: "Contact Gate", short: "the gate", number: "05", description: "Email, LinkedIn & résumé", arrival: { x: 600, y: 640 }, accent: "#9A432F",
+      id: "contact", kind: "place", label: "Contact Gate", short: "the gate", number: "06", description: "Email, LinkedIn & résumé", arrival: { x: 600, y: 640 }, accent: "#9A432F",
       detail: {
         type: "Get in touch", heading: "Email, LinkedIn, GitHub & résumé",
         text: contactInvite,
@@ -446,7 +480,7 @@ export default function DataCity({ navigate }) {
   const detail = selected.kind === "project"
     ? {
       type: `${selected.project.industry} / Case study`, heading: selected.project.title, text: selected.project.hook,
-      metaLabel: "THE FLOORS INSIDE", metaValue: "Lobby, problem, process & outcome",
+      metaLabel: "THE FLOORS INSIDE", metaValue: `${({ meridian: "Live case", hospital: "Dashboard" })[selected.id] || "Lobby"}, problem, process & outcome`,
       secondary: { label: "View full case study", page: `project/${selected.project.id}` },
     }
     : selected.detail;
@@ -576,8 +610,24 @@ export default function DataCity({ navigate }) {
     }
   }, [inside]);
 
+  function goToTourStop(index) {
+    setJourney(null);
+    setTourStop(index);
+    setSelectedId(TOUR[index].place);
+    setInside(true);
+    focusOnArrival.current = true;
+    if (inside) mapHeading.current?.focus({ preventScroll: true });
+    mapHeading.current?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" });
+  }
+
+  function leaveBuilding() {
+    setTourStop(null);
+    setInside(false);
+  }
+
   function startJourney(destination, revealMap = false) {
     if (journey) return;
+    setTourStop(null);
     setSelectedId(destination.id);
     focusOnArrival.current = true;
     if (prefersReducedMotion()) {
@@ -639,7 +689,8 @@ export default function DataCity({ navigate }) {
   let insideView = null;
   if (inside) {
     const floors = floorsFor(selected);
-    insideView = <CityTower key={selected.id} destination={selected} floors={floors} startFloor={Math.max(0, floors.findIndex((floor) => floor.key === "lobby"))} />;
+    const startKey = tourStop === null ? "lobby" : TOUR[tourStop].floor;
+    insideView = <CityTower key={`${selected.id}-${tourStop}`} destination={selected} floors={floors} startFloor={Math.max(0, floors.findIndex((floor) => floor.key === startKey))} />;
   }
 
   return (
@@ -664,6 +715,7 @@ export default function DataCity({ navigate }) {
             <p className="city-eyebrow"><span aria-hidden="true">✦</span> WELCOME TO MY WORLD OF DATA</p>
             <h1>Come explore <em>Data City.</em></h1>
             <p className="city-lede">Every building has a story. Pick a place to see how I turn data into decisions.</p>
+            {!inside && <button type="button" className="city-tour-start" onClick={() => goToTourStop(0)}><span aria-hidden="true">▶</span> Short on time? Take the 60-second tour</button>}
           </div>
           <div className="city-intro-note"><span>THE ANALYTICS DISTRICT</span><strong>{destinations.length} places to explore</strong></div>
         </div>
@@ -673,9 +725,19 @@ export default function DataCity({ navigate }) {
             <div className="city-panel-header">
               <div><p className="city-kicker">{inside ? "YOU'VE ARRIVED" : "EXPLORE THE DISTRICT"}</p><h2 ref={mapHeading} tabIndex={-1} id="city-map-heading">{inside ? selected.label : "A city built around real work"}</h2></div>
               {inside ? (
-                <button type="button" className="city-back-button" onClick={() => setInside(false)}>← Back to the city</button>
+                <button type="button" className="city-back-button" onClick={leaveBuilding}>← Back to the city</button>
               ) : <span className="city-map-tag">SELECT A PLACE <span aria-hidden="true">↘</span></span>}
             </div>
+            {inside && tourStop !== null && (
+              <div className="city-tour" role="group" aria-label="60-second tour">
+                <span role="status"><small>Stop {tourStop + 1} of {TOUR.length}</small><strong>{TOUR[tourStop].title}</strong></span>
+                {tourStop > 0 && <button type="button" onClick={() => goToTourStop(tourStop - 1)}>Back</button>}
+                {tourStop < TOUR.length - 1
+                  ? <button type="button" className="is-main" onClick={() => goToTourStop(tourStop + 1)}>Next stop <span aria-hidden="true">→</span></button>
+                  : <a className="is-main" href={RESUME} download>Download résumé <span aria-hidden="true">↓</span></a>}
+                <button type="button" onClick={leaveBuilding}>End tour</button>
+              </div>
+            )}
             {inside ? insideView : (
               <>
                 <div className="city-map">
@@ -755,7 +817,7 @@ export default function DataCity({ navigate }) {
               {selected.kind === "project"
                 ? <img src={`${BASE}${selected.project.thumbnail}`} alt="" />
                 : <PlacePostcard place={selected.id} night={night} />}
-              <span>ILLUSTRATION</span>
+              <span>{selected.id === "hospital" ? "PRACTICE PROJECT" : "ILLUSTRATION"}</span>
             </div>
             <div className="city-detail-body">
               <p className="city-detail-type">{detail.type}</p>
