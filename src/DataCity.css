@@ -185,9 +185,6 @@
 .city-map-controls button:disabled { color: #68777B; cursor: not-allowed; }
 .city-map-controls button:focus-visible { outline-offset: -3px; }
 .city-map-controls > span { min-width: 42px; text-align: center; font-size: 11px; font-weight: 800; }
-.city-map-controls .city-time-button { min-width: 78px; padding: 0 12px; border-left: 1px solid #C6C9C0; font-size: 12px; }
-.city-map-controls .city-time-button[aria-pressed="true"] { background: #283D42; color: #FFFFFF; }
-.city-map-controls .city-time-button[aria-pressed="true"]:hover { background: #3B545A; }
 .city-landmark {
   position: absolute;
   z-index: 2;
@@ -354,7 +351,11 @@
   .city-header { padding: 14px 16px; }
   .city-brand small { font-size: 8px; }
   .city-header-note, .city-intro-note, .city-map-tag { display: none; }
-  .city-nav-button, .city-theme-button { padding: 8px 10px; }
+  .city-header { gap: 10px; }
+  .city-brand { gap: 9px; }
+  .city-brand strong { white-space: nowrap; }
+  .city-actions { flex: none; flex-wrap: nowrap; gap: 6px; }
+  .city-nav-button, .city-theme-button { padding: 8px 10px; white-space: nowrap; }
   .city-main { padding: 27px 16px; }
   .city-panel-header, .city-map-footer { padding: 14px 16px; }
   .city-landmark { display: none; }
@@ -390,6 +391,12 @@
   .city-ripple, .city-drop, .city-boat, .city-flag, .city-smoke, .city-float, .city-holo-bar, .city-pulse, .city-star, .city-firefly,
   .city-tower-beacon, .city-clock-hand { animation: none; }
   .city-smoke, .city-drop { display: none; }
+}
+@media (max-width: 430px) {
+  .city-brand small { display: none; }
+}
+@media (max-width: 375px) {
+  .city-brand-mark { display: none; }
 }
 @media (max-width: 370px) {
   .city-directory { grid-template-columns: 1fr; }

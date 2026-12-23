@@ -395,12 +395,12 @@ function CityTower({ destination, floors, startFloor }) {
 }
 
 export default function DataCity({ navigate }) {
-  const [theme, setTheme] = useState("dark");
   const [selectedId, setSelectedId] = useState("meridian");
   const [inside, setInside] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [dragging, setDragging] = useState(false);
   const [journey, setJourney] = useState(null);
+  // One switch: night darkens both the page and the city.
   const [night, setNight] = useState(false);
   const mapViewport = useRef(null);
   const mapContent = useRef(null);
@@ -643,7 +643,7 @@ export default function DataCity({ navigate }) {
   }
 
   return (
-    <div className="data-city" data-theme={theme}>
+    <div className="data-city" data-theme={night ? "dark" : "light"}>
       <header className="city-header">
         <div className="city-brand">
           <span className="city-brand-mark" aria-hidden="true">SD</span>
@@ -652,8 +652,8 @@ export default function DataCity({ navigate }) {
         <div className="city-header-note">A LITTLE WORLD OF DATA <span aria-hidden="true">✦</span></div>
         <nav className="city-actions" aria-label="Portfolio navigation">
           <button type="button" className="city-nav-button" onClick={() => navigate("home", "projects")}>Project list <span aria-hidden="true">↗</span></button>
-          <button type="button" className="city-theme-button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}>
-            <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span> {theme === "dark" ? "Light" : "Dark"}
+          <button type="button" className="city-theme-button" onClick={() => setNight((value) => !value)} aria-label={`Switch to ${night ? "day" : "night"}`}>
+            <span aria-hidden="true">{night ? "☼" : "☾"}</span> {night ? "Day" : "Night"}
           </button>
         </nav>
       </header>
@@ -730,7 +730,6 @@ export default function DataCity({ navigate }) {
                     <span aria-live="polite" aria-atomic="true">{Math.round(zoom * 100)}%</span>
                     <button type="button" onClick={() => setZoom((value) => Math.max(1, value - 0.25))} disabled={Boolean(journey) || zoom === 1} aria-label="Zoom out">−</button>
                     <button type="button" onClick={() => setZoom(1)} disabled={Boolean(journey) || zoom === 1} aria-label="Show the whole city">Fit</button>
-                    <button type="button" className="city-time-button" onClick={() => setNight((value) => !value)} aria-pressed={night}><span aria-hidden="true">☾</span> Night</button>
                   </div>
                 </div>
                 <div className="city-directory" aria-label="Select a destination">
