@@ -1,13 +1,13 @@
 import React, { Suspense, lazy, useState, useEffect, useRef, useCallback } from "react";
 import emailjs from "@emailjs/browser";
 import { projects } from "./data/projects";
-import { aboutParagraphs, certifications, contactInvite, contactLinks, heroIntro, person, skillGroups, stats } from "./data/profile";
+import { aboutParagraphs, certifications, contactInvite, contactLinks, heroIntro, person, roles, skillGroups, stats } from "./data/profile";
 
 // The city is a large illustration, so its code loads only when someone opens it.
 const DataCity = lazy(() => import("./DataCity"));
 const City3D = lazy(() => import("./city3d/City3D")); // falls back to DataCity when 3D cannot run
 
-const NAV_ITEMS = ["About", "Projects", "Skills", "Contact", "Data City"];
+const NAV_ITEMS = ["About", "Experience", "Projects", "Skills", "Contact", "Data City"];
 
 /* ─────────────────────────────────────────────
    Sunday Dada — Portfolio Website
@@ -387,7 +387,7 @@ function HomePage({ navigate, scrollToSection, sectionRefs }) {
             </p>
             <p className="text-white/50 mt-2 text-sm flex items-center gap-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              Canada — Authorized to work in Canada · Open to remote, hybrid & relocation
+              {person.location} — {person.workStatus}
             </p>
           </Reveal>
           <Reveal delay={3}>
@@ -461,8 +461,32 @@ function HomePage({ navigate, scrollToSection, sectionRefs }) {
         </div>
       </section>
 
+      {/* ── Experience ── */}
+      <section ref={sectionRefs.experience} id="experience" className="py-20 px-6 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <Reveal>
+            <h2 className="text-3xl md:text-4xl text-center mb-2" style={{ fontFamily: "'DM Serif Display', serif" }}>Experience</h2>
+            <Divider />
+          </Reveal>
+          <ol className="mt-12 space-y-10">
+            {[...roles].reverse().map((role) => (
+              <li key={role.period} className="grid md:grid-cols-[190px_1fr] gap-x-8 gap-y-2">
+                <p className="text-sm font-semibold md:pt-1" style={{ color: "var(--accent)" }}>{role.period}</p>
+                <div>
+                  <h3 className="text-lg font-semibold">{role.title}</h3>
+                  <p className="text-sm" style={{ color: "var(--text-secondary)" }}>{role.company} · {role.location}</p>
+                  <ul className="mt-3 space-y-2 list-disc pl-5 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    {role.bullets.filter((bullet) => bullet.featured).map((bullet) => <li key={bullet.text}>{bullet.text}</li>)}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* ── Featured Projects ── */}
-      <section ref={sectionRefs.projects} id="projects" className="py-20 px-6 bg-white">
+      <section ref={sectionRefs.projects} id="projects" className="py-20 px-6" style={{ background: "var(--surface)" }}>
         <div className="max-w-6xl mx-auto">
           <Reveal>
             <h2 className="text-3xl md:text-4xl text-center mb-2" style={{ fontFamily: "'DM Serif Display', serif" }}>Featured Projects</h2>
@@ -518,7 +542,7 @@ function HomePage({ navigate, scrollToSection, sectionRefs }) {
       </section>
 
       {/* ── Skills & Certifications ── */}
-      <section ref={sectionRefs.skills} id="skills" className="py-20 px-6" style={{ background: "var(--surface)" }}>
+      <section ref={sectionRefs.skills} id="skills" className="py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <Reveal>
             <h2 className="text-3xl md:text-4xl text-center mb-2" style={{ fontFamily: "'DM Serif Display', serif" }}>Skills & Certifications</h2>
@@ -854,6 +878,7 @@ export default function SundayDadaPortfolio() {
 
   const sectionRefs = {
     about: useRef(null),
+    experience: useRef(null),
     projects: useRef(null),
     skills: useRef(null),
     contact: useRef(null),

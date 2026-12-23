@@ -95,7 +95,7 @@ function renderResume() {
 
 <h1>${esc(person.name.toUpperCase())}</h1>
 <p class="contact-line">
-  ${esc(person.location)} &nbsp;|&nbsp; ${esc(person.phone)} &nbsp;|&nbsp; ${esc(person.email)} &nbsp;|&nbsp;
+  ${esc(person.location)} (${esc(person.workStatus.toLowerCase().replace(" in canada", ""))}) &nbsp;|&nbsp; ${esc(person.phone)} &nbsp;|&nbsp; ${esc(person.email)} &nbsp;|&nbsp;
   <a href="https://${esc(person.linkedin)}">LinkedIn</a> &nbsp;|&nbsp;
   <a href="https://${esc(person.github)}">GitHub</a> &nbsp;|&nbsp;
   <a href="${esc(person.portfolio)}">Portfolio</a>

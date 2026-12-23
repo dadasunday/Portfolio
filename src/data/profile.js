@@ -14,6 +14,7 @@ export const person = {
   name: "Sunday Dada",
   title: "Power BI Developer", // the one headline title, used everywhere
   location: "Canada",
+  workStatus: "Authorized to work in Canada",
   phone: "+1 (469) 838-5748", // résumé only; the site does not show it
   email: "sundaydadag@gmail.com",
   linkedin: "linkedin.com/in/sundaydada",
@@ -31,12 +32,12 @@ export const contactLinks = [
 
 export const contactInvite = "Whether you have a role in mind or just want to talk data — I'd love to hear from you.";
 
-export const industries = ["healthcare", "financial services", "government", "travel & hospitality", "real estate", "education"];
+export const industries = ["healthcare", "financial services", "government", "travel & hospitality", "education"];
 
 // The headline stats, in the order the home page shows them. There is deliberately no
 // years-of-experience figure: it was removed from the site and the résumé.
 export const stats = {
-  industries: { value: `${industries.length}+`, label: "Industries Served" },
+  industries: { value: String(industries.length), label: "Industries Served" },
   users: { value: s.users, label: "Dashboard Users Served" },
 };
 
@@ -143,6 +144,7 @@ export const roles = [
       { featured: true, text: `Diagnosed and resolved a critical dashboard performance issue (${s.slowLoad}s → sub-${s.fastLoad}s load time) by identifying a DAX measure forcing full table scans on ${s.rows}M rows through the Formula Engine; applied VertiPaq analysis, iterator-to-aggregator refactoring, VAR caching, and cardinality reduction — restoring leadership adoption of an $${s.pipeline}M pipeline dashboard` },
       { text: `Established data quality and governance frameworks across ${s.units} business units — implementing validation processes, standardized metric definitions, and monitoring that improved reporting accuracy by ${governanceAccuracyGain}` },
       { text: "Designed executive and operational dashboards with drill-through capabilities and dynamic Row-Level Security tied to organizational hierarchy, driving measurable increases in self-service reporting adoption" },
+      { text: "Designed and delivered enterprise Power Apps integrated with Dataverse, Microsoft 365, Salesforce, and DocuSign, including an animal shelter operations platform that now serves as the organization's primary operational system" },
       { text: "Introduced AI-enabled automation using AI Builder and Copilot Studio — implementing intelligent document processing that cut manual data entry by 55% and reduced support ticket volume by roughly a third" },
     ],
   },
@@ -154,4 +156,4 @@ export function roleYears(role) {
   return `${start.slice(-4)}–${end === "Present" ? "now" : end.slice(-4)}`;
 }
 
-export const resumeSummary = `${person.title} with strong hands-on experience partnering with Finance, Operations, and executive stakeholders to translate complex business questions into scalable reporting, data models, and strategic insights. Owns the full analytics lifecycle — from requirements gathering and data integration to semantic modeling and executive dashboard delivery — serving ${s.users} users with sub-${s.fastLoad}-second query performance. Hands-on with Microsoft Fabric, including an end-to-end SQL Server migration project with a Direct Lake semantic model checked against ${num(m.checks)} figures. Implemented data quality and governance frameworks across ${s.units} business units that improved reporting accuracy by ${governanceAccuracyGain} and impacted $${s.pipeline}M+ in annual business decisions. Microsoft Certified in Power BI, Fabric Analytics, and Power Platform.`;
+export const resumeSummary = `${person.title} with strong hands-on experience partnering with Finance, Operations, and executive stakeholders to translate complex business questions into scalable reporting, data models, and strategic insights. Owns the full analytics lifecycle — from requirements gathering and data integration to semantic modeling and executive dashboard delivery — serving ${s.users} users with sub-${s.fastLoad}-second query performance. Hands-on with Microsoft Fabric, including an end-to-end SQL Server migration project with a Direct Lake semantic model checked against ${num(m.checks)} figures. Implemented data quality and governance frameworks across ${s.units} business units that improved reporting accuracy by ${governanceAccuracyGain}, and got leadership using an $${s.pipeline}M pipeline dashboard again by cutting its load time by more than ${s.loadCut}. Microsoft Certified in Power BI, Fabric Analytics, and Power Platform.`;

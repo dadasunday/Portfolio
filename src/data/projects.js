@@ -30,7 +30,7 @@ export const suite = {
   thumbnail: "Suite_Executive_Overview.svg",
   industry: "Cross-Industry",
   hook: `How I built a BI environment that ${s.users} users — including C-suite — actually trust.`,
-  metrics: `Sub-${s.fastLoad}s queries · ${s.loadCut}+ less load time · $${s.pipeline}M+ impact`,
+  metrics: `Sub-${s.fastLoad}s queries · ${s.loadCut}+ less load time · $${s.pipeline}M pipeline`,
   disclaimer: "Built under NDA — wireframes shown in place of live dashboards to protect client data.",
   overview: `A mid-size enterprise client needed a unified BI environment that could serve everyone from analysts to C-suite — with trusted data, fast dashboards, and self-service capability. The existing setup was fragmented: teams ran their own reports, numbers didn't match across departments, and executives waited weeks for updates that were often contradictory. Leadership was making multi-million dollar decisions based on spreadsheets that nobody could verify. I was brought in to design and deliver the end-to-end solution — from data modeling to dashboard deployment — that would become the single source of truth for the entire organization.`,
   tools: ["Power BI (Desktop & Service)", "DAX (Advanced — CALCULATE, time intelligence, iterator functions)", "Power Query (M)", "Row-Level Security", "Star & Snowflake Schema Design"],
@@ -72,11 +72,11 @@ export const suite = {
     { value: `Sub-${s.fastLoad}s`, label: "Query Response Time" },
     { value: `${s.loadCut}+`, label: "Less Load Time" },
     { value: s.users, label: "Users Served" },
-    { value: `$${s.pipeline}M+`, label: "Decisions Impacted" }
+    { value: `$${s.pipeline}M`, label: "Pipeline on the Dashboard" }
   ],
   resume: {
     title: "Executive Analytics Suite",
-    line: `Unified BI environment for ${s.users} users across ${s.units} business units. Sub-${s.fastLoad}s queries, $${s.pipeline}M+ pipeline impact, dynamic RLS, star schema optimization.`,
+    line: `Unified BI environment for ${s.users} users across ${s.units} business units. Sub-${s.fastLoad}s queries, $${s.pipeline}M pipeline dashboard, dynamic RLS, star schema optimization.`,
     note: "NDA — wireframes available in portfolio",
   },
 };
