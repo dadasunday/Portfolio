@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Meridian development, test, and production promotion</title>
+  <desc id="description">An illustrative release flow from Git-connected Development through checked Test to Production, with the owner's intentionally paused refresh schedule identified separately.</desc>
+  <defs>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" opacity=".08"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2E6A86"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#1A365D"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#dots)"/>
+  <circle cx="1500" cy="70" r="190" fill="#8DC0D8" opacity=".06"/>
+  <text x="64" y="66" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">GOVERNANCE / CONTROLLED PROMOTION</text>
+  <text x="64" y="132" fill="#FFFFFF" font-family="Georgia,serif" font-size="42" font-weight="700">Promote with evidence, not guesswork</text>
+  <text x="64" y="176" fill="#C6CED8" font-family="Arial,sans-serif" font-size="18">Development, Test, and Production are separated by explicit checks.</text>
+
+  <g font-family="Arial,sans-serif">
+    <path d="M500 440H570" fill="none" stroke="#2E6A86" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M1030 440H1100" fill="none" stroke="#2E6A86" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="64" y="270" width="435" height="350" rx="24" fill="#214560" stroke="#8DC0D8" stroke-opacity=".5"/>
+    <rect x="64" y="270" width="435" height="12" rx="6" fill="#8DC0D8"/>
+    <circle cx="112" cy="337" r="23" fill="#8DC0D8" fill-opacity=".18"/>
+    <path d="M103 337l7 7 13-15" fill="none" stroke="#8DC0D8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="152" y="345" fill="#8DC0D8" font-size="12" font-weight="700" letter-spacing="1.6">01 / AUTHOR</text>
+    <text x="96" y="403" fill="#FFFFFF" font-size="27" font-weight="700">Development</text>
+    <text x="96" y="440" fill="#C6CED8" font-size="14">Build and refine the model and report.</text>
+    <path d="M96 472H467" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <circle cx="108" cy="514" r="5" fill="#8DC0D8"/>
+    <text x="128" y="519" fill="#EAF2F6" font-size="14">Connected to Git</text>
+    <circle cx="108" cy="555" r="5" fill="#8DC0D8"/>
+    <text x="128" y="560" fill="#EAF2F6" font-size="14">Changes remain isolated from readers</text>
+
+    <rect x="584" y="270" width="435" height="350" rx="24" fill="#214560" stroke="#8DC0D8" stroke-opacity=".55"/>
+    <rect x="584" y="270" width="435" height="12" rx="6" fill="#8DC0D8"/>
+    <circle cx="632" cy="337" r="23" fill="#8DC0D8" fill-opacity=".18"/>
+    <path d="M623 337l7 7 13-15" fill="none" stroke="#A2D375" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="672" y="345" fill="#A2D375" font-size="12" font-weight="700" letter-spacing="1.6">02 / VERIFY</text>
+    <text x="616" y="403" fill="#FFFFFF" font-size="27" font-weight="700">Test</text>
+    <text x="616" y="440" fill="#C6CED8" font-size="14">Compare expected figures and behavior.</text>
+    <path d="M616 472H987" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <circle cx="628" cy="514" r="5" fill="#8DC0D8"/>
+    <text x="648" y="519" fill="#EAF2F6" font-size="14">Full 2,103-figure check</text>
+    <circle cx="628" cy="555" r="5" fill="#8DC0D8"/>
+    <text x="648" y="560" fill="#EAF2F6" font-size="14">Promotion proceeds after checks pass</text>
+
+    <rect x="1104" y="270" width="435" height="350" rx="24" fill="#F8F8F7"/>
+    <rect x="1104" y="270" width="435" height="12" rx="6" fill="#2E6A86"/>
+    <circle cx="1152" cy="337" r="23" fill="#F5EBCB"/>
+    <path d="M1143 337l7 7 13-15" fill="none" stroke="#245670" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1192" y="345" fill="#245670" font-size="12" font-weight="700" letter-spacing="1.6">03 / SERVE</text>
+    <text x="1136" y="403" fill="#1A365D" font-size="27" font-weight="700">Production</text>
+    <text x="1136" y="440" fill="#6B6B6B" font-size="14">Publish the approved report and model.</text>
+    <path d="M1136 472H1507" stroke="#E4E4E3"/>
+    <circle cx="1148" cy="514" r="5" fill="#3F7A27"/>
+    <text x="1168" y="519" fill="#1A365D" font-size="14">Last good figures protected on failure</text>
+    <circle cx="1148" cy="555" r="5" fill="#3F7A27"/>
+    <text x="1168" y="560" fill="#1A365D" font-size="14">Readers use the approved release</text>
+
+    <rect x="64" y="696" width="1475" height="128" rx="22" fill="#FFFFFF" fill-opacity=".07" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <rect x="96" y="730" width="52" height="52" rx="14" fill="#F5EBCB" fill-opacity=".15"/>
+    <path d="M122 741v15M122 765v2" stroke="#8DC0D8" stroke-width="3" stroke-linecap="round"/>
+    <text x="176" y="740" fill="#8DC0D8" font-size="11" font-weight="700" letter-spacing="1.5">SCHEDULE STATUS IS A SEPARATE OWNER CHOICE</text>
+    <text x="176" y="780" fill="#FFFFFF" font-size="18" font-weight="700">The Production 02:00 Eastern schedule is intentionally paused.</text>
+    <rect x="1226" y="741" width="270" height="38" rx="19" fill="#8DC0D8" fill-opacity=".14" stroke="#8DC0D8" stroke-opacity=".32"/>
+    <text x="1254" y="766" fill="#A2D375" font-size="11" font-weight="700" letter-spacing=".9">WORKED WHEN ENABLED</text>
+
+    <text x="64" y="894" fill="#C6CED8" font-size="14">Illustrative release diagram — not a screenshot. Promotion controls and schedule status are shown separately.</text>
+    <rect x="64" y="920" width="1475" height="3" rx="2" fill="#2E6A86" opacity=".65"/>
+  </g>
+</svg>

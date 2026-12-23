@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Meridian reporting star schema</title>
+  <desc id="description">An illustrative schema with shared date and line dimensions, three reporting fact tables, and channel, destination, and expense category dimensions.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#9AA9BC"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#F8F8F7"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="195" rx="30" fill="#1A365D"/>
+  <path d="M0 166H1600V195H0Z" fill="#1A365D"/>
+  <text x="64" y="58" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">MODEL DESIGN / REPORTING SCHEMA</text>
+  <text x="64" y="118" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">A shared model for the whole group</text>
+  <text x="64" y="158" fill="#C6CED8" font-family="Arial,sans-serif" font-size="18">Three reporting facts, conformed dimensions, and one consistent filter path</text>
+
+  <g fill="none" stroke="#9AA9BC" stroke-width="2.5" opacity=".8" marker-end="url(#arrow)">
+    <path d="M210 370V420L380 650"/>
+    <path d="M210 370V400L800 650"/>
+    <path d="M210 370V390L1220 650"/>
+    <path d="M510 370V440L380 650"/>
+    <path d="M510 370V460L800 650"/>
+    <path d="M510 370V480L1220 650"/>
+    <path d="M810 370V515L380 650"/>
+    <path d="M1110 370V560L380 650"/>
+    <path d="M1410 370V570L1220 650"/>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <g>
+      <rect x="90" y="250" width="240" height="120" rx="18" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="90" y="250" width="240" height="8" rx="4" fill="#2E6A86"/>
+      <text x="116" y="292" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.2">DIMENSION</text>
+      <text x="116" y="329" fill="#1A365D" font-size="20" font-weight="700">Dim_Date</text>
+      <text x="116" y="352" fill="#6B6B6B" font-size="12">Shared reporting calendar</text>
+    </g>
+    <g>
+      <rect x="390" y="250" width="240" height="120" rx="18" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="390" y="250" width="240" height="8" rx="4" fill="#3F7A27"/>
+      <text x="416" y="292" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.2">DIMENSION</text>
+      <text x="416" y="329" fill="#1A365D" font-size="20" font-weight="700">Dim_Line</text>
+      <text x="416" y="352" fill="#6B6B6B" font-size="12">Company + line of business</text>
+    </g>
+    <g>
+      <rect x="690" y="250" width="240" height="120" rx="18" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="690" y="250" width="240" height="8" rx="4" fill="#2E6A86"/>
+      <text x="716" y="292" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.2">DIMENSION</text>
+      <text x="716" y="329" fill="#1A365D" font-size="20" font-weight="700">Dim_Channel</text>
+      <text x="716" y="352" fill="#6B6B6B" font-size="12">Sales channel attributes</text>
+    </g>
+    <g>
+      <rect x="990" y="250" width="240" height="120" rx="18" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="990" y="250" width="240" height="8" rx="4" fill="#965B00"/>
+      <text x="1016" y="292" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.2">DIMENSION</text>
+      <text x="1016" y="329" fill="#1A365D" font-size="18" font-weight="700">Dim_Destination</text>
+      <text x="1016" y="352" fill="#6B6B6B" font-size="12">Destination and region</text>
+    </g>
+    <g>
+      <rect x="1290" y="250" width="240" height="120" rx="18" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="1290" y="250" width="240" height="8" rx="4" fill="#A94442"/>
+      <text x="1316" y="292" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.2">DIMENSION</text>
+      <text x="1316" y="329" fill="#1A365D" font-size="17" font-weight="700">Dim_Expense_Category</text>
+      <text x="1316" y="352" fill="#6B6B6B" font-size="12">Ledger expense grouping</text>
+    </g>
+
+    <rect x="180" y="650" width="400" height="145" rx="22" fill="#1A365D"/>
+    <rect x="180" y="650" width="400" height="10" rx="5" fill="#2E6A86"/>
+    <text x="212" y="697" fill="#8DC0D8" font-size="12" font-weight="700" letter-spacing="1.4">FACT TABLE</text>
+    <text x="212" y="739" fill="#FFFFFF" font-size="24" font-weight="700">Fact_Performance</text>
+    <text x="212" y="772" fill="#C6CED8" font-size="14">Bookings · sales · margin · commissions</text>
+
+    <rect x="600" y="650" width="400" height="145" rx="22" fill="#1A365D"/>
+    <rect x="600" y="650" width="400" height="10" rx="5" fill="#2E6A86"/>
+    <text x="632" y="697" fill="#8DC0D8" font-size="12" font-weight="700" letter-spacing="1.4">FACT TABLE</text>
+    <text x="632" y="739" fill="#FFFFFF" font-size="24" font-weight="700">Fact_Payments</text>
+    <text x="632" y="772" fill="#C6CED8" font-size="14">Deposits and payment activity</text>
+
+    <rect x="1020" y="650" width="400" height="145" rx="22" fill="#1A365D"/>
+    <rect x="1020" y="650" width="400" height="10" rx="5" fill="#3F7A27"/>
+    <text x="1052" y="697" fill="#A2D375" font-size="12" font-weight="700" letter-spacing="1.4">FACT TABLE</text>
+    <text x="1052" y="739" fill="#FFFFFF" font-size="24" font-weight="700">Fact_OpEx</text>
+    <text x="1052" y="772" fill="#C6CED8" font-size="14">Operating expenses from the ledger</text>
+
+    <rect x="64" y="860" width="1472" height="70" rx="18" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <text x="92" y="889" fill="#245670" font-size="12" font-weight="700" letter-spacing="1.2">THE MODEL</text>
+    <text x="92" y="915" fill="#1A365D" font-size="16" font-weight="700">13 relationships</text>
+    <circle cx="266" cy="905" r="3" fill="#2E6A86"/>
+    <text x="288" y="915" fill="#6B6B6B" font-size="14">Shared dimensions keep filters and KPI definitions consistent across companies.</text>
+    <rect x="1262" y="880" width="244" height="32" rx="16" fill="#F1F9EA"/>
+    <text x="1284" y="901" fill="#3F7A27" font-size="11" font-weight="700" letter-spacing=".8">ILLUSTRATIVE SCHEMA</text>
+  </g>
+</svg>

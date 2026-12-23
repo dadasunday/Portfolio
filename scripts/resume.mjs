@@ -14,7 +14,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { certifications, education, person, resumeSkills, resumeSummary, roles } from "../src/data/profile.js";
-import { hospital, suite } from "../src/data/projects.js";
+import { hospital, meridian, suite } from "../src/data/projects.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const htmlPath = join(root, "public", "Sunday_Dada_Resume.html");
@@ -117,7 +117,7 @@ ${[...roles].reverse().map(role).join("\n\n")}
 
 <h2>Key Projects</h2>
 <ul>
-${[suite, hospital].map(keyProject).join("\n")}
+${[suite, meridian, hospital].map(keyProject).join("\n")}
 </ul>
 
 <h2>Education</h2>

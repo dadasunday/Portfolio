@@ -5,7 +5,7 @@
 // card, the case study, the city and the résumé all follow. (The résumé is regenerated
 // with `npm run resume`; the build stops if it is out of date.)
 
-import { cap, spell } from "./format.js";
+import { cap, num, spell } from "./format.js";
 
 // ── 1. Executive Analytics Suite ──
 const s = {
@@ -76,7 +76,84 @@ export const suite = {
   },
 };
 
-// ── 2. Hospital Length of Stay ──
+// ── 2. Meridian Executive Reporting & Fabric Migration ──
+const m = {
+  companies: 4,
+  lines: 8, // Meridian lines of business
+  sourceDatabases: 6,
+  mirroredTables: 6, // reservation tables mirrored into Fabric
+  copiedDatabases: 5, // other databases copied into Fabric
+  reportingTables: 16,
+  measures: 122,
+  checks: 2103, // figures the model is checked against
+  securityRoles: 5,
+  reportPages: 5, // reader-facing pages
+  nightlyRun: "02:00",
+};
+
+// The original work is under NDA. Every place that shows Meridian must say that the names
+// are changed and that this is a rebuild with made-up data; the counts describe the rebuild.
+export const meridianDisclosure = "Based on client work under NDA. Company names have been changed, and this public version is my own rebuild with made-up data. The figures describe the rebuild, not the client's system.";
+
+export const meridian = {
+  id: 2,
+  title: "Meridian Executive Reporting & Fabric Migration",
+  facts: m,
+  thumbnail: "Meridian_Fabric_Architecture.svg",
+  industry: "Travel & Hospitality",
+  disclaimer: meridianDisclosure,
+  hook: `Unified executive reporting across ${spell(m.companies)} companies and ${spell(m.lines)} Meridian lines of business. Based on client work, rebuilt with changed names and made-up data.`,
+  metrics: `${num(m.measures)} measures · ${num(m.checks)} checked figures · Direct Lake`,
+  overview: `In this rebuilt version, the fictional Voyager Group operates ${spell(m.companies)} travel companies: Meridian, Lindenmark Advisors, Astrelle Travel Alliance, and Velbrook Systems. Their existing reports used different definitions for sales, margin, and commission, so leadership could not reliably compare profitability or see one month-end forecast across the group. I rebuilt the reporting in two stages: first, a consolidated SQL Server and Power BI solution with shared definitions and one semantic model; second, a Microsoft Fabric architecture that mirrors ${spell(m.mirroredTables)} selected reservations tables, copies ${spell(m.copiedDatabases)} other databases, lands finance files, and consolidates the sources through Python notebooks into a Direct Lake model. Production is configured for a ${m.nightlyRun} Eastern nightly pipeline; its schedule is intentionally disabled by the owner. The implementation also adds Development, Test, and Production stages, with promotion checks and failure protection before changes reach readers.`,
+  tools: ["Power BI (Desktop & Service)", "Microsoft Fabric", "Lakehouses", "Mirroring", "Copy Jobs", "Direct Lake", "T-SQL", "Python", "DAX", "Star Schema Design", "Row-Level Security", "Tabular Editor", "Deployment Pipelines", "SQL Server"],
+  dataContext: `No client data is used. For this public version I generated ${spell(m.sourceDatabases)} SQL Server databases containing 33 tables, plus 1,721 extract files, 56 supplier statement workbooks, and a finance assumptions workbook. The SQL and Python consolidation produces a reporting star schema across ${m.reportingTables} tables. The ${spell(m.securityRoles)}-security-role model is checked against ${num(m.checks)} figures, with exact totals retained for Fabric verification.`,
+  challenges: [
+    {
+      title: "Different meanings for the same KPI",
+      problem: "Each source system used its own definition of sales, margin, commissions, and revenue. Adding the old reports directly would have produced inconsistent answers.",
+      solution: "I established a shared executive ladder for sales, gross margin, commissions, net revenue, operating expenses, and operating profit, then mapped each source column to that ladder.",
+      learning: "Definitions must be governed before visualization. A shared mapping workbook and a reconciled reporting model keep source differences from leaking into executive decisions."
+    },
+    {
+      title: "Migrating to Fabric without changing the report",
+      problem: "The report had to move from an Import model on SQL Server to Direct Lake without silently changing totals or reader behaviour.",
+      solution: `I compared the SQL consolidation with an independent Python computation, switched the report only after the Direct Lake model passed all ${num(m.checks)} figure checks, and preserved a failure-safe notebook write path.`,
+      learning: "A migration is complete only when totals, filters, and security behaviour have been independently verified in the target architecture."
+    },
+    {
+      title: "Providing a controlled forward view",
+      problem: "Leadership needed a month-end estimate and plan comparison, not only historical totals.",
+      solution: "I implemented a month-end estimate based on normal pace and finance's line-level cancellation allowance, plus what-if adjustments for sales growth and cost growth. Back-testing across 38 past months showed 2.6% average error at mid-month, versus 3.0% for a plain run rate; the allowance was estimated from those same months, so the test is not fully independent.",
+      learning: "Forecast features are most useful when their assumptions and validation limits are visible and tied to the same controlled semantic model as historical reporting."
+    }
+  ],
+  walkthrough: [
+    { step: "Discovery & Definition Mapping", desc: `Inventoried the ${spell(m.sourceDatabases)} source databases and legacy reports, profiled data quality, and documented how old definitions map to the shared executive ladder.`, screenshot: "Shared executive reporting ladder illustration", image: "Meridian_Reporting_Ladder.svg" },
+    { step: "Consolidation & Star Schema", desc: `Built ${m.reportingTables} reporting tables and a semantic model with 13 relationships, then checked the SQL consolidation against an independent Python computation.`, screenshot: "Illustrative reporting star schema", image: "Meridian_Star_Schema.svg" },
+    { step: "Semantic Model & DAX", desc: `Built ${num(m.measures)} measures in the same script for SQL Server Import and Fabric Direct Lake models, with descriptions, formats, what-if controls, and ${spell(m.securityRoles)} security roles.`, screenshot: "Illustrative semantic model overview", image: "Meridian_Semantic_Model.svg" },
+    { step: "Executive Report", desc: `Created ${spell(m.reportPages)} reader-facing report pages plus a hidden Validation page: Executive Summary, Month-end outlook, Profit, Company and line, and Definitions.`, screenshot: "Illustrative executive report page map", image: "Meridian_Report_Structure.svg" },
+    { step: "Fabric Data Platform", desc: `Mirrored ${spell(m.mirroredTables)} selected reservation tables, copied 15 tables from ${spell(m.copiedDatabases)} other databases, and landed source files separately. The Python notebook reads the source-systems lakehouse and writes to the unit-figures and group-reporting lakehouses. The Production ${m.nightlyRun} schedule was intentionally disabled by the owner; it worked when enabled.`, screenshot: "Meridian Fabric architecture diagram", image: "Meridian_Fabric_Architecture.svg", download: { file: "Meridian_Fabric_Architecture_QA.docx", label: "Download as-built architecture" } },
+    { step: "Governance & Promotion", desc: `Separated Development, Test, and Production, connected Development to Git, and promoted changes through a deployment pipeline that runs the full ${num(m.checks)}-figure check.`, screenshot: "Illustrative Development, Test, and Production promotion flow", image: "Meridian_Release_Gates.svg" }
+  ],
+  takeaways: [
+    { title: "Shared definitions precede shared reporting", desc: `The same company-level ladder, mapping, and reconciliation rules make the reports comparable across ${spell(m.companies)} companies rather than simply combining old dashboards.` },
+    { title: "Direct Lake requires explicit verification", desc: `The migration proved the target model against ${num(m.checks)} expected figures and behaviour checks before the report was pointed to it.` },
+    { title: "Bad data should stop the night, not damage the report", desc: "Before writing, the Fabric consolidation notebook verifies mirror freshness, source completeness, and reporting totals; a failed check keeps the last good figures." }
+  ],
+  metricBoxes: [
+    { value: num(m.measures), label: "DAX Measures" },
+    { value: num(m.checks), label: "Checked Figures" },
+    { value: String(m.reportPages), label: "Report Pages" },
+    { value: "Direct Lake", label: "Semantic Model" }
+  ],
+  resume: {
+    title: "Executive Reporting & Fabric Migration",
+    note: "based on client work under NDA; rebuilt with changed names and made-up data",
+    line: `Rebuilt a SQL Server → Fabric migration end to end for a fictional ${spell(m.companies)}-company travel group: ${num(m.measures)} DAX measures, ${num(m.checks)} checked figures, ${spell(m.securityRoles)} security roles, and promotion through Development, Test, and Production.`,
+  },
+};
+
+// ── 3. Hospital Length of Stay ──
 const h = {
   losRise: "7.8%",
   kpis: 5,
@@ -157,7 +234,7 @@ export const hospital = {
   },
 };
 
-// ── 3. Parking Management System ──
+// ── 4. Parking Management System ──
 const p = {
   inspections: "1,299",
   compliance: 88.07, // % of inspections with a valid request
@@ -223,4 +300,4 @@ export const parking = {
   powerBiEmbed: "https://app.powerbi.com/view?r=eyJrIjoiMDZjMzc1ODctNzcyMS00ZTQ3LWFhM2ItN2Q2MTRmYmQ0NjA2IiwidCI6IjRkMTYxZjExLTQ2MzAtNDE1Zi1iMWI0LTg5YWM3MmNlYzk5NyJ9"
 };
 
-export const projects = [suite, hospital, parking];
+export const projects = [suite, meridian, hospital, parking];

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">One reporting ladder across four companies</title>
+  <desc id="description">An illustrative diagram showing four companies' inconsistent source definitions mapped to six shared executive reporting measures.</desc>
+  <defs>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2E6A86"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="900" rx="30" fill="#F8F8F7"/>
+  <rect width="1440" height="900" rx="30" fill="url(#grid)"/>
+  <rect width="1440" height="220" rx="30" fill="#1A365D"/>
+  <path d="M0 190Q720 260 1440 190V220H0Z" fill="#1A365D"/>
+  <circle cx="1328" cy="45" r="180" fill="#2E6A86" opacity=".08"/>
+  <text x="64" y="65" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">REPORTING DESIGN / DEFINITIONS FIRST</text>
+  <text x="64" y="125" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">One ladder. Four companies.</text>
+  <text x="64" y="165" fill="#C6CED8" font-family="Arial,sans-serif" font-size="18">Make the definitions consistent before comparing performance.</text>
+
+  <g font-family="Arial,sans-serif">
+    <text x="64" y="274" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.8">SOURCE REPORTS</text>
+    <text x="530" y="274" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.8">MAPPING &amp; RECONCILIATION</text>
+    <text x="1015" y="274" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.8">SHARED EXECUTIVE LADDER</text>
+
+    <rect x="64" y="300" width="350" height="100" rx="16" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="96" cy="350" r="18" fill="#EAF2F6"/>
+    <text x="91" y="356" fill="#2E6A86" font-size="16" font-weight="700">M</text>
+    <text x="130" y="340" fill="#1A365D" font-size="17" font-weight="700">Meridian</text>
+    <text x="130" y="369" fill="#6B6B6B" font-size="13">Reservations / operating lines</text>
+
+    <rect x="64" y="420" width="350" height="100" rx="16" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="96" cy="470" r="18" fill="#F5EBCB"/>
+    <text x="91" y="476" fill="#245670" font-size="16" font-weight="700">L</text>
+    <text x="130" y="460" fill="#1A365D" font-size="17" font-weight="700">Lindenmark Advisors</text>
+    <text x="130" y="489" fill="#6B6B6B" font-size="13">Bookings / advisor production</text>
+
+    <rect x="64" y="540" width="350" height="100" rx="16" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="96" cy="590" r="18" fill="#F1F9EA"/>
+    <text x="91" y="596" fill="#3F7A27" font-size="16" font-weight="700">A</text>
+    <text x="130" y="580" fill="#1A365D" font-size="17" font-weight="700">Astrelle Travel Alliance</text>
+    <text x="130" y="609" fill="#6B6B6B" font-size="13">Membership / supplier statements</text>
+
+    <rect x="64" y="660" width="350" height="100" rx="16" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="96" cy="710" r="18" fill="#F7EBEB"/>
+    <text x="91" y="716" fill="#A94442" font-size="16" font-weight="700">V</text>
+    <text x="130" y="700" fill="#1A365D" font-size="17" font-weight="700">Velbrook Systems</text>
+    <text x="130" y="729" fill="#6B6B6B" font-size="13">Platform activity / fee extracts</text>
+
+    <path d="M414 350H494V530H530M414 470H530M414 590H494V550H530M414 710H494V570H530" fill="none" stroke="#2E6A86" stroke-width="2.5" opacity=".85"/>
+    <path d="M494 550H530" stroke="#2E6A86" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="530" y="380" width="390" height="340" rx="24" fill="#1A365D"/>
+    <rect x="554" y="405" width="342" height="47" rx="12" fill="#FFFFFF" fill-opacity=".09"/>
+    <text x="578" y="435" fill="#8DC0D8" font-size="12" font-weight="700" letter-spacing="1.4">SHARED DEFINITION LAYER</text>
+    <text x="578" y="488" fill="#FFFFFF" font-size="21" font-weight="700">Map each source once</text>
+    <text x="578" y="522" fill="#C6CED8" font-size="14">Document the meaning, source column,</text>
+    <text x="578" y="544" fill="#C6CED8" font-size="14">currency, and reconciliation rule.</text>
+    <path d="M578 573H872" stroke="#FFFFFF" stroke-opacity=".17"/>
+    <circle cx="589" cy="606" r="5" fill="#8DC0D8"/>
+    <text x="606" y="611" fill="#EAF2F6" font-size="13">Finance mapping workbook</text>
+    <circle cx="589" cy="641" r="5" fill="#8DC0D8"/>
+    <text x="606" y="646" fill="#EAF2F6" font-size="13">SQL + Python independent checks</text>
+    <circle cx="589" cy="676" r="5" fill="#8DC0D8"/>
+    <text x="606" y="681" fill="#EAF2F6" font-size="13">One executive reporting ladder</text>
+
+    <path d="M920 550H980" fill="none" stroke="#2E6A86" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="1015" y="300" width="360" height="460" rx="24" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="1015" y="300" width="360" height="70" rx="24" fill="#1A365D"/>
+    <path d="M1015 346H1375V370H1015Z" fill="#1A365D"/>
+    <text x="1045" y="343" fill="#FFFFFF" font-size="16" font-weight="700">THE EXECUTIVE LADDER</text>
+    <g font-size="15" font-weight="700">
+      <circle cx="1051" cy="411" r="7" fill="#2E6A86"/><text x="1073" y="416" fill="#1A365D">Sales</text>
+      <path d="M1040 440H1350" stroke="#E4E4E3"/>
+      <circle cx="1051" cy="469" r="7" fill="#3F7A27"/><text x="1073" y="474" fill="#1A365D">Gross margin</text>
+      <path d="M1040 498H1350" stroke="#E4E4E3"/>
+      <circle cx="1051" cy="527" r="7" fill="#2E6A86"/><text x="1073" y="532" fill="#1A365D">Commissions</text>
+      <path d="M1040 556H1350" stroke="#E4E4E3"/>
+      <circle cx="1051" cy="585" r="7" fill="#245670"/><text x="1073" y="590" fill="#1A365D">Net revenue</text>
+      <path d="M1040 614H1350" stroke="#E4E4E3"/>
+      <circle cx="1051" cy="643" r="7" fill="#965B00"/><text x="1073" y="648" fill="#1A365D">Operating expenses</text>
+      <path d="M1040 672H1350" stroke="#E4E4E3"/>
+      <circle cx="1051" cy="701" r="7" fill="#A94442"/><text x="1073" y="706" fill="#1A365D">Operating profit</text>
+    </g>
+  </g>
+  <text x="64" y="830" fill="#6B6B6B" font-family="Arial,sans-serif" font-size="14">Illustrative design diagram — not a screenshot. Shared definitions make cross-company comparison meaningful.</text>
+  <rect x="64" y="852" width="1311" height="4" rx="2" fill="#2E6A86" opacity=".65"/>
+</svg>

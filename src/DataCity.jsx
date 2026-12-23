@@ -29,6 +29,8 @@ function externalLink(external) {
 }
 
 function ProjectLobby({ destination, onOpen }) {
+  const isMeridian = destination.id === "meridian";
+
   return (
     <div className="city-room">
       <svg className="city-room-art" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
@@ -47,13 +49,24 @@ function ProjectLobby({ destination, onOpen }) {
         <path d="M190 105h620v383H190z" fill="url(#room-wall)" />
         <path d="M190 488h620l190 192H0z" fill="url(#room-floor)" />
         <path d="M0 680l190-192m180 192 75-192m185 192-75-192m445 192L810 488M0 613h1000M83 554h834" fill="none" stroke="#AA8D7E" strokeWidth="2" opacity=".55" />
-        <path d="M48 124l105 38v224L48 346z" fill={"#557A87"} stroke="#F7EEE5" strokeWidth="9" />
+        <path d="M48 124l105 38v224L48 346z" fill={isMeridian ? "#759797" : "#557A87"} stroke="#F7EEE5" strokeWidth="9" />
         <path d="M99 143v221M52 241l97 34" stroke="#F7EEE5" strokeWidth="5" />
+        {isMeridian ? (
+          <g>
+            <path d="M855 173l96-39v219l-96 37z" fill="#E4CDAF" stroke="#F4E6D8" strokeWidth="9" />
+            <path d="M871 224l61-24m-61 61 61-24m-61 61 61-24" stroke="#729B94" strokeWidth="3" />
+            <circle cx="871" cy="224" r="7" fill="#B56B56" /><circle cx="932" cy="200" r="7" fill="#739C8F" />
+            <circle cx="871" cy="261" r="7" fill="#739C8F" /><circle cx="932" cy="237" r="7" fill="#B56B56" />
+            <circle cx="871" cy="298" r="7" fill="#B56B56" /><circle cx="932" cy="274" r="7" fill="#739C8F" />
+            <path d="M864 345l75-29" stroke="#B89881" strokeWidth="4" />
+          </g>
+        ) : (
           <g>
             <path d="M855 173l96-39v219l-96 37z" fill="#BDDBD3" stroke="#F4E6D8" strokeWidth="9" />
             <path d="M869 344v-45l15-6v45zm23-9v-73l15-6v73zm23-9v-105l15-6v105z" fill="#628E85" />
             <path d="M868 281l19-24 19 5 25-42" fill="none" stroke="#B56B56" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
           </g>
+        )}
         <rect x="225" y="126" width="550" height="309" rx="20" fill="#26394C" />
         <rect x="236" y="137" width="528" height="287" rx="12" fill="#F7F1E8" />
         <path d="M255 148h490" stroke="#E1B099" strokeWidth="6" strokeLinecap="round" />
@@ -62,7 +75,7 @@ function ProjectLobby({ destination, onOpen }) {
         <path d="M380 585v48m246-48v48" stroke="#806B65" strokeWidth="8" />
         <rect x="455" y="529" width="100" height="21" rx="4" fill="#536F72" />
         <path d="M502 529v-23" stroke="#536F72" strokeWidth="5" />
-        <path d="M306 478h388" stroke={"#D18B70"} strokeWidth="5" strokeLinecap="round" opacity=".8" />
+        <path d="M306 478h388" stroke={isMeridian ? "#73A999" : "#D18B70"} strokeWidth="5" strokeLinecap="round" opacity=".8" />
         <path d="M300 492h400" stroke="#F9EEE2" strokeWidth="2" strokeLinecap="round" />
         <path d="M288 567l-14 40m438-40 14 40" stroke="#C9AC9A" strokeWidth="4" />
         <path d="M858 547h48l-8 39h-32z" fill="#C77A5D" />
@@ -383,7 +396,7 @@ function CityTower({ destination, floors, startFloor }) {
 
 export default function DataCity({ navigate }) {
   const [theme, setTheme] = useState("dark");
-  const [selectedId, setSelectedId] = useState("analytics");
+  const [selectedId, setSelectedId] = useState("meridian");
   const [inside, setInside] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [dragging, setDragging] = useState(false);
@@ -399,9 +412,10 @@ export default function DataCity({ navigate }) {
   const drag = useRef(null);
   const skillCount = skillGroups.reduce((total, group) => total + group.skills.length, 0);
   const destinations = [
-    { id: "analytics", kind: "project", project: projects.find((project) => project.id === 1), label: "Analytics Studio", short: "Analytics", number: "01", description: "Power BI & semantic modeling", arrival: { x: 876, y: 315 }, accent: "#D18B70" },
+    { id: "meridian", kind: "project", project: projects.find((project) => project.id === 2), label: "Meridian House", short: "Meridian", number: "01", description: "Fabric & executive reporting", arrival: { x: 316, y: 329 }, accent: "#73A999" },
+    { id: "analytics", kind: "project", project: projects.find((project) => project.id === 1), label: "Analytics Studio", short: "Analytics", number: "02", description: "Power BI & semantic modeling", arrival: { x: 876, y: 315 }, accent: "#D18B70" },
     {
-      id: "skills", kind: "place", label: "Skills Tower", short: "the tower", number: "02", description: "Skills & credentials", arrival: { x: 606, y: 264 }, accent: "#386F70",
+      id: "skills", kind: "place", label: "Skills Tower", short: "the tower", number: "03", description: "Skills & credentials", arrival: { x: 606, y: 264 }, accent: "#386F70",
       detail: {
         type: "Skills & credentials", heading: `${skillGroups.length} skill groups, ${skillCount} skills, ${certifications.length} Microsoft credentials`,
         text: "Ride the elevator through the tools I use every day, from semantic models and DAX to Fabric, Power Apps and automation.",
@@ -410,7 +424,7 @@ export default function DataCity({ navigate }) {
       },
     },
     {
-      id: "career", kind: "place", label: "Career Center", short: "the center", number: "03", description: "About me & experience", arrival: { x: 270, y: 602 }, accent: "#D4976B",
+      id: "career", kind: "place", label: "Career Center", short: "the center", number: "04", description: "About me & experience", arrival: { x: 270, y: 602 }, accent: "#D4976B",
       detail: {
         type: "About & experience", heading: `${roles.length} roles since ${roleYears(roles[0]).slice(0, 4)}, from ${roles[0].title} to ${roles[roles.length - 1].title}`,
         text: "Each floor is a step in my career, from ETL work in Lagos to Power BI development in Canada. My education is in the foundations.",
@@ -419,7 +433,7 @@ export default function DataCity({ navigate }) {
       },
     },
     {
-      id: "contact", kind: "place", label: "Contact Gate", short: "the gate", number: "04", description: "Email, LinkedIn & résumé", arrival: { x: 600, y: 640 }, accent: "#9A432F",
+      id: "contact", kind: "place", label: "Contact Gate", short: "the gate", number: "05", description: "Email, LinkedIn & résumé", arrival: { x: 600, y: 640 }, accent: "#9A432F",
       detail: {
         type: "Get in touch", heading: "Email, LinkedIn, GitHub & résumé",
         text: contactInvite,

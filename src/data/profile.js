@@ -4,10 +4,11 @@
 // Rule: a figure is written once. Anything that also appears in a case study is read
 // from that project's `facts` in projects.js, never typed again here.
 
-import { list, spell } from "./format.js";
-import { suite } from "./projects.js";
+import { list, num, spell } from "./format.js";
+import { meridian, suite } from "./projects.js";
 
 const s = suite.facts;
+const m = meridian.facts;
 
 export const person = {
   name: "Sunday Dada",
@@ -153,4 +154,4 @@ export function roleYears(role) {
   return `${start.slice(-4)}–${end === "Present" ? "now" : end.slice(-4)}`;
 }
 
-export const resumeSummary = `${person.title} with strong hands-on experience partnering with Finance, Operations, and executive stakeholders to translate complex business questions into scalable reporting, data models, and strategic insights. Owns the full analytics lifecycle — from requirements gathering and data integration to semantic modeling and executive dashboard delivery — serving ${s.users} users with sub-${s.fastLoad}-second query performance. Implemented data quality and governance frameworks across ${s.units} business units that improved reporting accuracy by ${governanceAccuracyGain} and impacted $${s.pipeline}M+ in annual business decisions. Microsoft Certified in Power BI, Fabric Analytics, and Power Platform.`;
+export const resumeSummary = `${person.title} with strong hands-on experience partnering with Finance, Operations, and executive stakeholders to translate complex business questions into scalable reporting, data models, and strategic insights. Owns the full analytics lifecycle — from requirements gathering and data integration to semantic modeling and executive dashboard delivery — serving ${s.users} users with sub-${s.fastLoad}-second query performance. Hands-on with Microsoft Fabric, including an end-to-end SQL Server migration project with a Direct Lake semantic model checked against ${num(m.checks)} figures. Implemented data quality and governance frameworks across ${s.units} business units that improved reporting accuracy by ${governanceAccuracyGain} and impacted $${s.pipeline}M+ in annual business decisions. Microsoft Certified in Power BI, Fabric Analytics, and Power Platform.`;

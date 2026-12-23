@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Meridian semantic model design</title>
+  <desc id="description">An illustrative model overview highlighting Direct Lake, shared DAX measures, role-based access, and independent figure validation.</desc>
+  <defs>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFFFFF" opacity=".08"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#1A365D"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#dots)"/>
+  <circle cx="1510" cy="70" r="190" fill="#2E6A86" opacity=".07"/>
+  <text x="64" y="66" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">SEMANTIC MODEL / DAX &amp; GOVERNANCE</text>
+  <text x="64" y="132" fill="#FFFFFF" font-family="Georgia,serif" font-size="42" font-weight="700">One model. Governed answers.</text>
+  <text x="64" y="176" fill="#C6CED8" font-family="Arial,sans-serif" font-size="18">The same business logic supports SQL Server Import and Fabric Direct Lake.</text>
+  <rect x="1230" y="58" width="306" height="42" rx="21" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".18"/>
+  <text x="1257" y="85" fill="#EAF2F6" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1">MODEL OVERVIEW / ILLUSTRATIVE</text>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="64" y="245" width="1472" height="300" rx="28" fill="#214560" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="102" y="292" fill="#A2D375" font-size="12" font-weight="700" letter-spacing="1.8">THE SHARED SEMANTIC CORE</text>
+    <text x="102" y="348" fill="#FFFFFF" font-family="Georgia,serif" font-size="30" font-weight="700">Direct Lake model</text>
+    <text x="102" y="384" fill="#C6CED8" font-size="15">One governed layer between the reporting tables and every reader-facing page.</text>
+
+    <rect x="102" y="428" width="340" height="78" rx="16" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="126" y="462" fill="#8DC0D8" font-size="24" font-weight="700">122</text>
+    <text x="198" y="459" fill="#FFFFFF" font-size="14" font-weight="700">DAX measures</text>
+    <text x="198" y="483" fill="#C6CED8" font-size="12">Documented formats and definitions</text>
+
+    <rect x="462" y="428" width="340" height="78" rx="16" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="486" y="462" fill="#8DC0D8" font-size="24" font-weight="700">13</text>
+    <text x="545" y="459" fill="#FFFFFF" font-size="14" font-weight="700">Model relationships</text>
+    <text x="545" y="483" fill="#C6CED8" font-size="12">A consistent filter path</text>
+
+    <rect x="822" y="428" width="340" height="78" rx="16" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".12"/>
+    <text x="846" y="462" fill="#8DC0D8" font-size="24" font-weight="700">5</text>
+    <text x="888" y="459" fill="#FFFFFF" font-size="14" font-weight="700">Security roles</text>
+    <text x="888" y="483" fill="#C6CED8" font-size="12">Access scoped for intended readers</text>
+
+    <rect x="1182" y="428" width="316" height="78" rx="16" fill="#F1F9EA"/>
+    <text x="1206" y="462" fill="#3F7A27" font-size="14" font-weight="700">2,103 figures</text>
+    <text x="1206" y="483" fill="#6B6B6B" font-size="12">Checked before release</text>
+
+    <text x="64" y="612" fill="#C6CED8" font-size="12" font-weight="700" letter-spacing="1.8">BUSINESS LOGIC AVAILABLE THROUGH THE SAME MODEL</text>
+    <rect x="64" y="642" width="350" height="150" rx="20" fill="#F8F8F7"/>
+    <circle cx="104" cy="686" r="15" fill="#EAF2F6"/>
+    <path d="M97 686h14M104 679v14" stroke="#2E6A86" stroke-width="2" stroke-linecap="round"/>
+    <text x="132" y="691" fill="#1A365D" font-size="17" font-weight="700">Shared executive ladder</text>
+    <text x="96" y="734" fill="#6B6B6B" font-size="13">Sales, margin, commissions,</text>
+    <text x="96" y="756" fill="#6B6B6B" font-size="13">net revenue, expenses, profit</text>
+
+    <rect x="438" y="642" width="350" height="150" rx="20" fill="#F8F8F7"/>
+    <circle cx="478" cy="686" r="15" fill="#F5EBCB"/>
+    <path d="M470 690l8-9 8 9" fill="none" stroke="#245670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="506" y="691" fill="#1A365D" font-size="17" font-weight="700">Month-end outlook</text>
+    <text x="470" y="734" fill="#6B6B6B" font-size="13">Pace-based estimate, plan</text>
+    <text x="470" y="756" fill="#6B6B6B" font-size="13">comparison, and what-if inputs</text>
+
+    <rect x="812" y="642" width="350" height="150" rx="20" fill="#F8F8F7"/>
+    <circle cx="852" cy="686" r="15" fill="#F1F9EA"/>
+    <path d="M846 686l4 4 8-9" fill="none" stroke="#3F7A27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="880" y="691" fill="#1A365D" font-size="17" font-weight="700">Independent validation</text>
+    <text x="844" y="734" fill="#6B6B6B" font-size="13">SQL output checked against a</text>
+    <text x="844" y="756" fill="#6B6B6B" font-size="13">separate Python computation</text>
+
+    <rect x="1186" y="642" width="350" height="150" rx="20" fill="#F8F8F7"/>
+    <circle cx="1226" cy="686" r="15" fill="#F7EBEB"/>
+    <path d="M1220 686h12M1226 680v12" stroke="#A94442" stroke-width="2" stroke-linecap="round"/>
+    <text x="1254" y="691" fill="#1A365D" font-size="17" font-weight="700">Reader security</text>
+    <text x="1218" y="734" fill="#6B6B6B" font-size="13">Five role definitions with</text>
+    <text x="1218" y="756" fill="#6B6B6B" font-size="13">controlled company-level access</text>
+  </g>
+  <text x="64" y="874" fill="#C6CED8" font-family="Arial,sans-serif" font-size="14">Illustrative model diagram — not a screenshot. Values and controls reflect the documented implementation.</text>
+  <rect x="64" y="900" width="1472" height="3" rx="2" fill="#2E6A86" opacity=".6"/>
+</svg>

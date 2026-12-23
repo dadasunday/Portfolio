@@ -1,7 +1,7 @@
 import React from "react";
 
 const PLAZA = [596, 451];
-const DESTINATIONS = { northwest: [316, 329], analytics: [876, 315], west: [270, 602], east: [914, 609], north: [606, 241], south: [600, 640] };
+const DESTINATIONS = { meridian: [316, 329], analytics: [876, 315], west: [270, 602], east: [914, 609], north: [606, 241], south: [600, 640] };
 const LAMPS = [[426, 367], [728, 375], [443, 526], [751, 526], [540, 570], [662, 570]];
 const WARM = "#FFD98F";
 
@@ -9,8 +9,8 @@ const WARM = "#FFD98F";
 export const TOWER_FLOOR_COLORS = ["#D78972", "#73A78E", "#B59ACB", "#F0C46E", "#6FB7C8"];
 
 const WALKERS = [
-  { dest: "northwest", t: [0.18, 0.78], side: 9, duration: 16, delay: 3, color: "#C87961" },
-  { dest: "northwest", t: [0.8, 0.3], side: -9, duration: 19, delay: 9, color: "#7B8D71", hair: "#2F2A2A" },
+  { dest: "meridian", t: [0.18, 0.78], side: 9, duration: 16, delay: 3, color: "#C87961" },
+  { dest: "meridian", t: [0.8, 0.3], side: -9, duration: 19, delay: 9, color: "#7B8D71", hair: "#2F2A2A" },
   { dest: "analytics", t: [0.25, 0.78], side: 9, duration: 17, delay: 6, color: "#527F8D" },
   { dest: "analytics", t: [0.78, 0.2], side: -9, duration: 21, delay: 1, color: "#B78470", hair: "#6B4A36" },
   { dest: "west", t: [0.2, 0.72], side: -8, duration: 15, delay: 4, color: "#9B7FA6" },
@@ -24,7 +24,7 @@ const WALKERS = [
 
 // Packets carry data out from the plaza; letters arrive from the Contact Gate.
 const PACKETS = [
-  { dest: "northwest", duration: 5.5, delay: 0 }, { dest: "analytics", duration: 6, delay: 1.5 },
+  { dest: "meridian", duration: 5.5, delay: 0 }, { dest: "analytics", duration: 6, delay: 1.5 },
   { dest: "west", duration: 5, delay: 3 }, { dest: "east", duration: 6.5, delay: 4.5 }, { dest: "north", duration: 5.5, delay: 2.2 },
   { dest: "south", duration: 4.8, delay: 1, letter: true },
 ];
