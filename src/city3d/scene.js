@@ -281,7 +281,8 @@ export function createCity(canvas, { lines, skillColors, roleCount, onPick, onFr
   function onScreen(x, y, z) { spot.set(x, y, z).project(camera); return { x: ((spot.x + 1) / 2) * size.w, y: ((1 - spot.y) / 2) * size.h, visible: spot.z < 1 }; }
   function labels() {
     const places = Object.fromEntries(Object.entries(PLOTS).map(([id, [x, z]]) => [id, onScreen(x, LABEL_HEIGHT[id], z)]));
-    const bars = Object.fromEntries(towers.map((tower) => [tower.line.name, onScreen(tower.mesh.position.x, 0.2 + tower.height * tower.grow, tower.mesh.position.z)]));
+    // A tower's label waits until the tower has grown, so it never covers the building in front.
+    const bars = Object.fromEntries(towers.map((tower) => { const point = onScreen(tower.mesh.position.x, 0.2 + tower.height * tower.grow, tower.mesh.position.z); point.visible &&= tower.grow > 0.9; return [tower.line.name, point]; }));
     onFrame({ places, bars, host: onScreen(0.5, 2, 2.25) });
   }
 
@@ -291,6 +292,7 @@ export function createCity(canvas, { lines, skillColors, roleCount, onPick, onFr
     const step = Math.min((now - (last ?? now)) / 1000, 0.05); last = now; frames += 1;
     slow = step > 0.027 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 45 && renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() * 0.8)); renderer.setSize(size.w, size.h, false); slow = 0; }
+    else if (slow > 90 && sun.castShadow) { sun.castShadow = false; slow = 0; }
     if (!still) time += step;
     if (night !== nightGoal) { night = still ? nightGoal : nightGoal > night ? Math.min(nightGoal, night + step / 2.4) : Math.max(nightGoal, night - step / 2.4); setLight(night); }
     towers.forEach((tower) => {

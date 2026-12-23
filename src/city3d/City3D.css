@@ -14,17 +14,22 @@
 .city3d-labels > * { position: absolute; top: 0; left: 0; white-space: nowrap; will-change: transform; }
 .city3d-label { padding: 7px 13px; border: 0; border-radius: 999px; background: #FFFFFF; color: #243B40; font-size: 13px !important; font-weight: 800 !important; box-shadow: 0 3px 12px #2B3B4233; pointer-events: auto; transition: opacity .3s ease, background .2s ease; }
 .city3d-label:hover, .city3d-label:focus-visible { z-index: 2; background: #9A432F; color: #FFFFFF; }
+.city3d-labels .is-covered { opacity: 0; pointer-events: none; }
 .city3d.is-near .city3d-label { opacity: 0; pointer-events: none; }
 .city3d-host { padding: 4px 9px; border-radius: 8px; background: #243B40; color: #FFFFFF; font-size: 11px; font-weight: 700; transition: opacity .3s ease; }
 .city3d.is-near .city3d-host { opacity: 0; }
 .city3d-bar { padding: 4px 8px; border-radius: 7px; background: #FFFFFFEE; color: #283D42; font-size: 11px; font-weight: 600; line-height: 1.3; text-align: center; opacity: 0; transition: opacity .5s ease; }
 .city3d-bar strong { display: block; font-size: 12px; font-weight: 800; }
-.city3d-bar.is-shown, .city3d-bar.is-alert { opacity: 1; }
+.city3d-bar.is-shown:not(.is-covered), .city3d-bar.is-alert:not(.is-covered) { opacity: 1; }
 .city3d-bar.is-alert { background: #B9331F; color: #FFFFFF; }
 .city3d.is-near .city3d-bar:not(.is-shown) { opacity: 0; }
 .city3d-hint { position: absolute; z-index: 3; bottom: 26px; left: 28px; width: min(370px, calc(100% - 32px)); padding: 16px 18px; border-radius: 16px; background: var(--city-surface); color: var(--city-text); font-size: 14px; line-height: 1.5; box-shadow: 0 10px 34px #1E2B3230; }
-.city3d-hint button { margin-top: 11px; padding: 10px 16px; border: 0; border-radius: 10px; background: #9A432F; color: #FFFFFF; font-size: 14px; font-weight: 800; }
-.city3d-hint button:hover { background: #803622; }
+.city3d-hint div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+.city3d-hint div button { padding: 10px 16px; border: 0; border-radius: 10px; background: #9A432F; color: #FFFFFF; font-size: 14px; font-weight: 800; }
+.city3d-hint div button:hover { background: #803622; }
+.city3d-hint div .is-quiet { background: var(--city-elevated); color: var(--city-text); }
+.city3d-hint div .is-quiet:hover { background: var(--city-border); }
+.city3d-hint small button { padding: 0; border: 0; background: none; color: inherit; font-size: 12px; text-decoration: underline; }
 .city3d-hint small { display: block; margin-top: 11px; color: var(--city-muted); font-size: 12px; }
 .city3d-panel { position: absolute; z-index: 5; top: 96px; right: 28px; width: min(390px, 36vw); max-height: calc(100% - 122px); overflow: auto; padding: 18px 20px 20px; border-radius: 18px; background: #FFFDF9; color: #283D42; font-size: 14px; line-height: 1.55; box-shadow: 0 16px 46px #1E2B3240; animation: city3d-in .45s ease .5s both; }
 .city3d-panel:focus { outline: none; }
@@ -46,20 +51,27 @@
 .city3d-key .is-down { background: #D6452F; }
 .city3d-key .is-same { background: #DCCDB8; }
 .city3d-key .is-up { background: #2E9C8E; }
-.city3d-panel ul:not(.tower-list) { display: grid; gap: 6px; margin-top: 12px; font-weight: 600; }
-.city3d-panel ul:not(.tower-list) i { display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 3px; background: #C98A68; }
-.city3d-failed { position: absolute; z-index: 5; inset: 0; display: grid; place-content: center; justify-items: center; font-weight: 700; }
+.city3d-list { display: grid; gap: 6px; margin-top: 12px; font-weight: 600; }
+.city3d-list i { display: inline-block; width: 10px; height: 10px; margin-right: 9px; border-radius: 3px; background: #C98A68; }
+.city3d-panel .city-tour { margin: -18px -20px 14px; padding: 12px 20px; border-radius: 18px 18px 0 0; }
+.city3d-rooms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.city3d-rooms button { padding: 6px 11px; border: 1px solid #DCCBBE; border-radius: 999px; background: #FFFFFF; color: #3D5258; font-size: 12.5px; font-weight: 700; }
+.city3d-rooms button:hover { background: #FFF6EC; }
+.city3d-rooms button[aria-pressed="true"] { border-color: #243B40; background: #243B40; color: #FFFFFF; }
+.city3d-room { animation: city-floor-in .3s ease both; }
+.city3d-panel .tower-certs, .city3d-panel .tower-steps, .city3d-panel .tower-links { grid-template-columns: minmax(0, 1fr); }
 @keyframes city3d-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (max-width: 700px) {
   .city3d-top { padding: 14px 16px; }
   .city3d-title p { font-size: 11px; }
   .city3d-hint { bottom: 16px; left: 16px; padding: 13px 15px; font-size: 13px; }
   .city3d-label { padding: 5px 9px; font-size: 11px !important; }
-  .city3d-panel, .city3d-panel.is-case { top: auto; right: 0; bottom: 0; left: 0; width: auto; max-height: 52%; padding: 15px 16px 20px; border-radius: 18px 18px 0 0; }
+  .city3d-panel, .city3d-panel.is-case { top: auto; right: 0; bottom: 0; left: 0; width: auto; max-height: 54%; padding: 15px 16px 20px; border-radius: 18px 18px 0 0; }
+  .city3d-panel .city-tour { margin: -15px -16px 12px; padding: 10px 16px; }
   .city3d-bar { padding: 2px 5px; font-size: 9.5px; }
   .city3d-bar strong { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .city3d-night, .city3d-title, .city3d-label, .city3d-bar { transition: none; }
-  .city3d-panel { animation: none; }
+  .city3d-panel, .city3d-room { animation: none; }
 }

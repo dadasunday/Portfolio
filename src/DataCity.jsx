@@ -11,7 +11,7 @@ const RESUME = `${BASE}${person.resumePdf}`;
 const START = { x: 594, y: 451 };
 
 // The 60-second tour: the places and floors that show the most in the least time.
-const TOUR = [
+export const TOUR = [
   { place: "meridian", floor: "case", title: "Solve a real business question" },
   { place: "hospital", floor: "dashboard", title: dashboardsOnline ? "Try a working Power BI dashboard" : "Watch a Power BI dashboard in use" },
   { place: "contact", floor: "gate", title: "Take my résumé, or say hello" },
@@ -186,7 +186,7 @@ function DashboardFloor({ project }) {
   );
 }
 
-function projectFloors(destination, navigate) {
+export function projectFloors(destination, navigate) {
   const { project } = destination;
   const open = () => navigate(`project/${project.id}`);
   const lesson = project.takeaways?.[0];
@@ -226,7 +226,7 @@ function projectFloors(destination, navigate) {
   return floors.map((floor, index) => ({ ...floor, number: index ? String(index) : "G" }));
 }
 
-function skillsFloors() {
+export function skillsFloors() {
   const groups = skillGroups.map((group, index) => {
     const info = skillFloors[group.category] || {};
     return {
@@ -272,7 +272,7 @@ function skillsFloors() {
   ];
 }
 
-function careerFloors() {
+export function careerFloors() {
   return [
     {
       key: "foundations", number: "B", name: "Foundations", sub: "Education", title: `${education.degree}, ${education.field}`,
@@ -306,7 +306,7 @@ function careerFloors() {
   ];
 }
 
-function contactFloors(navigate) {
+export function contactFloors(navigate) {
   return [
     {
       key: "gate", number: "G", name: "The gate", title: "Let's connect", kicker: "Contact Gate",
@@ -838,6 +838,7 @@ export default function DataCity({ navigate }) {
 
         <div className="city-bottom">
           <p><strong>A portfolio with a sense of place.</strong> Prefer a plain page? The case studies are on the main site too.</p>
+          <button type="button" onClick={() => navigate("city")}>Open the 3D city <span aria-hidden="true">↗</span></button>
           <button type="button" onClick={() => navigate("home")}>View the main portfolio <span aria-hidden="true">↗</span></button>
         </div>
       </main>
