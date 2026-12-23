@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Executive Analytics Suite performance tuning</title>
+  <desc id="description">An illustrative optimization sequence showing a reported load-time change from ten seconds to under two seconds and the profiling, diagnosis, refactoring, and validation steps.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2E6A86"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#F8F8F7"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="192" rx="30" fill="#1A365D"/>
+  <path d="M0 162H1600V192H0Z" fill="#1A365D"/>
+  <text x="64" y="58" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">PERFORMANCE / MEASURE &amp; MODEL TUNING</text>
+  <text x="64" y="116" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">Find the bottleneck. Prove the improvement.</text>
+  <text x="64" y="154" fill="#C6CED8" font-family="Arial,sans-serif" font-size="17">Profile the model, refactor the expensive work, and re-test the same experience.</text>
+  <rect x="1245" y="47" width="291" height="40" rx="20" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <text x="1270" y="73" fill="#EAF2F6" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing=".9">ILLUSTRATIVE / NDA-SAFE</text>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="64" y="230" width="1472" height="242" rx="26" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <text x="100" y="278" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.6">REPORTED DASHBOARD LOAD TIME</text>
+    <rect x="100" y="306" width="410" height="122" rx="20" fill="#F7EBEB"/>
+    <text x="136" y="345" fill="#A94442" font-size="12" font-weight="700" letter-spacing="1.3">BEFORE</text>
+    <text x="136" y="405" fill="#1A365D" font-family="Georgia,serif" font-size="46" font-weight="700">10 sec</text>
+    <path d="M556 367H1006" fill="none" stroke="#2E6A86" stroke-width="4" marker-end="url(#arrow)"/>
+    <text x="781" y="345" fill="#245670" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">PROFILE / REFINE / VALIDATE</text>
+    <rect x="1054" y="306" width="446" height="122" rx="20" fill="#F1F9EA"/>
+    <text x="1090" y="345" fill="#3F7A27" font-size="12" font-weight="700" letter-spacing="1.3">AFTER</text>
+    <text x="1090" y="405" fill="#1A365D" font-family="Georgia,serif" font-size="46" font-weight="700">&lt; 2 sec</text>
+
+    <text x="64" y="540" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.6">THE WORK, IN ORDER</text>
+    <g>
+      <rect x="64" y="570" width="342" height="236" rx="22" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <circle cx="108" cy="620" r="22" fill="#EAF2F6"/>
+      <text x="108" y="625" fill="#2E6A86" font-size="12" font-weight="700" text-anchor="middle">01</text>
+      <text x="146" y="625" fill="#1A365D" font-size="17" font-weight="700">Profile</text>
+      <text x="96" y="676" fill="#6B6B6B" font-size="13">Measure query behavior and</text>
+      <text x="96" y="699" fill="#6B6B6B" font-size="13">model memory before editing.</text>
+      <rect x="96" y="742" width="230" height="30" rx="15" fill="#EAF2F6"/>
+      <text x="116" y="762" fill="#2E6A86" font-size="10" font-weight="700" letter-spacing=".8">ANALYZER + DAX STUDIO</text>
+    </g>
+    <g>
+      <rect x="434" y="570" width="342" height="236" rx="22" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <circle cx="478" cy="620" r="22" fill="#F5EBCB"/>
+      <text x="478" y="625" fill="#245670" font-size="12" font-weight="700" text-anchor="middle">02</text>
+      <text x="516" y="625" fill="#1A365D" font-size="17" font-weight="700">Diagnose</text>
+      <text x="466" y="676" fill="#6B6B6B" font-size="13">Find costly expressions and</text>
+      <text x="466" y="699" fill="#6B6B6B" font-size="13">high-cardinality columns.</text>
+      <rect x="466" y="742" width="230" height="30" rx="15" fill="#F5EBCB"/>
+      <text x="486" y="762" fill="#245670" font-size="10" font-weight="700" letter-spacing=".8">QUERY + MEMORY PLAN</text>
+    </g>
+    <g>
+      <rect x="804" y="570" width="342" height="236" rx="22" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <circle cx="848" cy="620" r="22" fill="#FBF3E4"/>
+      <text x="848" y="625" fill="#965B00" font-size="12" font-weight="700" text-anchor="middle">03</text>
+      <text x="886" y="625" fill="#1A365D" font-size="17" font-weight="700">Refactor</text>
+      <text x="836" y="676" fill="#6B6B6B" font-size="13">Reduce unnecessary row work;</text>
+      <text x="836" y="699" fill="#6B6B6B" font-size="13">simplify logic and model paths.</text>
+      <rect x="836" y="742" width="230" height="30" rx="15" fill="#FBF3E4"/>
+      <text x="856" y="762" fill="#965B00" font-size="10" font-weight="700" letter-spacing=".8">DAX + MODEL CHANGES</text>
+    </g>
+    <g>
+      <rect x="1174" y="570" width="362" height="236" rx="22" fill="#1A365D"/>
+      <circle cx="1218" cy="620" r="22" fill="#8DC0D8" fill-opacity=".18"/>
+      <text x="1218" y="625" fill="#A2D375" font-size="12" font-weight="700" text-anchor="middle">04</text>
+      <text x="1256" y="625" fill="#FFFFFF" font-size="17" font-weight="700">Validate</text>
+      <text x="1206" y="676" fill="#C6CED8" font-size="13">Retest performance and confirm</text>
+      <text x="1206" y="699" fill="#C6CED8" font-size="13">the business result still matches.</text>
+      <rect x="1206" y="742" width="250" height="30" rx="15" fill="#FFFFFF" fill-opacity=".1"/>
+      <text x="1226" y="762" fill="#A2D375" font-size="10" font-weight="700" letter-spacing=".8">SAME TEST / NEW EVIDENCE</text>
+    </g>
+  </g>
+  <text x="64" y="900" fill="#6B6B6B" font-family="Arial,sans-serif" font-size="14">Illustrative optimization flow. The load-time figures reflect the case-study claim; no client data is displayed.</text>
+  <rect x="64" y="928" width="1472" height="4" rx="2" fill="#2E6A86" opacity=".65"/>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Executive Analytics Suite dashboard concept</title>
+  <desc id="description">An NDA-safe illustrative report layout with abstract KPI cards, trends, business-unit comparison, and drill-through navigation. No client figures are shown.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#F8F8F7"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="190" rx="30" fill="#1A365D"/>
+  <path d="M0 160H1600V190H0Z" fill="#1A365D"/>
+  <text x="64" y="58" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">EXECUTIVE ANALYTICS SUITE / CONCEPT</text>
+  <text x="64" y="116" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">A decision-first executive view</text>
+  <text x="64" y="154" fill="#C6CED8" font-family="Arial,sans-serif" font-size="17">KPI summary, trends, business-unit comparison, and paths to detail</text>
+  <rect x="1237" y="48" width="299" height="40" rx="20" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <text x="1263" y="74" fill="#EAF2F6" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1">ILLUSTRATIVE / NO CLIENT DATA</text>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="64" y="220" width="1472" height="55" rx="16" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="86" y="233" width="173" height="29" rx="14" fill="#1A365D"/>
+    <text x="108" y="252" fill="#FFFFFF" font-size="11" font-weight="700">EXECUTIVE OVERVIEW</text>
+    <text x="294" y="252" fill="#6B6B6B" font-size="12">Revenue</text>
+    <text x="382" y="252" fill="#6B6B6B" font-size="12">Profitability</text>
+    <text x="500" y="252" fill="#6B6B6B" font-size="12">Operations</text>
+    <text x="606" y="252" fill="#6B6B6B" font-size="12">Forecast</text>
+    <rect x="1197" y="233" width="145" height="29" rx="14" fill="#F8F8F7" stroke="#E4E4E3"/>
+    <text x="1217" y="252" fill="#6B6B6B" font-size="11">Business unit</text>
+    <rect x="1355" y="233" width="150" height="29" rx="14" fill="#F8F8F7" stroke="#E4E4E3"/>
+    <text x="1375" y="252" fill="#6B6B6B" font-size="11">Reporting period</text>
+
+    <g>
+      <rect x="64" y="304" width="346" height="130" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="64" y="304" width="8" height="130" rx="4" fill="#2E6A86"/>
+      <text x="92" y="344" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1">REVENUE</text>
+      <path d="M92 382H226" stroke="#E4E4E3" stroke-width="8" stroke-linecap="round"/>
+      <path d="M92 382H190" stroke="#2E6A86" stroke-width="8" stroke-linecap="round"/>
+      <text x="92" y="412" fill="#6B6B6B" font-size="12">Trend vs. prior period</text>
+      <circle cx="356" cy="374" r="20" fill="#EAF2F6"/>
+      <path d="M346 379l7-9 6 5 8-11" fill="none" stroke="#2E6A86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="436" y="304" width="346" height="130" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="436" y="304" width="8" height="130" rx="4" fill="#3F7A27"/>
+      <text x="464" y="344" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1">PROFITABILITY</text>
+      <path d="M464 382H598" stroke="#E4E4E3" stroke-width="8" stroke-linecap="round"/>
+      <path d="M464 382H550" stroke="#3F7A27" stroke-width="8" stroke-linecap="round"/>
+      <text x="464" y="412" fill="#6B6B6B" font-size="12">Margin and operating profit</text>
+      <circle cx="728" cy="374" r="20" fill="#F1F9EA"/>
+      <path d="M718 379l7-9 6 5 8-11" fill="none" stroke="#3F7A27" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="808" y="304" width="346" height="130" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="808" y="304" width="8" height="130" rx="4" fill="#2E6A86"/>
+      <text x="836" y="344" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1">FORECAST</text>
+      <path d="M836 382H970" stroke="#E4E4E3" stroke-width="8" stroke-linecap="round"/>
+      <path d="M836 382H940" stroke="#2E6A86" stroke-width="8" stroke-linecap="round"/>
+      <text x="836" y="412" fill="#6B6B6B" font-size="12">Actuals with forward view</text>
+      <circle cx="1100" cy="374" r="20" fill="#F5EBCB"/>
+      <path d="M1090 380l8-8 6 4 8-11" fill="none" stroke="#245670" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="1180" y="304" width="356" height="130" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+      <rect x="1180" y="304" width="8" height="130" rx="4" fill="#A94442"/>
+      <text x="1208" y="344" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1">OPERATIONS</text>
+      <path d="M1208 382H1342" stroke="#E4E4E3" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1208 382H1300" stroke="#A94442" stroke-width="8" stroke-linecap="round"/>
+      <text x="1208" y="412" fill="#6B6B6B" font-size="12">Unit-level performance signals</text>
+      <circle cx="1482" cy="374" r="20" fill="#F7EBEB"/>
+      <path d="M1472 380h6l5-12 5 18 5-9h8" fill="none" stroke="#A94442" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <rect x="64" y="462" width="920" height="330" rx="22" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <text x="96" y="507" fill="#1A365D" font-size="17" font-weight="700">Performance over time</text>
+    <text x="96" y="532" fill="#6B6B6B" font-size="12">Trend lines are illustrative, with no client values shown.</text>
+    <g stroke="#E4E4E3" stroke-width="1">
+      <path d="M112 590H940M112 642H940M112 694H940M112 746H940"/>
+      <path d="M220 566V750M360 566V750M500 566V750M640 566V750M780 566V750"/>
+    </g>
+    <path d="M118 718C190 690 220 706 286 660S390 683 450 634 548 666 612 612 706 635 770 594 864 615 934 574" fill="none" stroke="#2E6A86" stroke-width="5" stroke-linecap="round"/>
+    <path d="M118 738C188 727 228 740 286 711S392 723 450 692 548 710 612 674 706 692 770 665 864 680 934 644" fill="none" stroke="#3F7A27" stroke-width="4" stroke-linecap="round"/>
+    <path d="M118 749C190 744 228 750 286 735S392 742 450 722 548 737 612 711 706 721 770 700 864 710 934 681" fill="none" stroke="#2E6A86" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"/>
+    <circle cx="115" cy="780" r="5" fill="#2E6A86"/>
+    <text x="130" y="785" fill="#6B6B6B" font-size="11">Revenue</text>
+    <circle cx="238" cy="780" r="5" fill="#3F7A27"/>
+    <text x="253" y="785" fill="#6B6B6B" font-size="11">Margin</text>
+    <circle cx="335" cy="780" r="5" fill="#2E6A86"/>
+    <text x="350" y="785" fill="#6B6B6B" font-size="11">Forecast</text>
+
+    <rect x="1010" y="462" width="526" height="330" rx="22" fill="#1A365D"/>
+    <text x="1044" y="507" fill="#FFFFFF" font-size="17" font-weight="700">Compare, then explore</text>
+    <text x="1044" y="532" fill="#C6CED8" font-size="12">A consistent view across business units.</text>
+    <g font-size="12">
+      <text x="1044" y="585" fill="#C6CED8">Business unit A</text><rect x="1184" y="570" width="292" height="16" rx="8" fill="#FFFFFF" fill-opacity=".10"/><rect x="1184" y="570" width="220" height="16" rx="8" fill="#2E6A86"/>
+      <text x="1044" y="632" fill="#C6CED8">Business unit B</text><rect x="1184" y="617" width="292" height="16" rx="8" fill="#FFFFFF" fill-opacity=".10"/><rect x="1184" y="617" width="166" height="16" rx="8" fill="#3F7A27"/>
+      <text x="1044" y="679" fill="#C6CED8">Business unit C</text><rect x="1184" y="664" width="292" height="16" rx="8" fill="#FFFFFF" fill-opacity=".10"/><rect x="1184" y="664" width="246" height="16" rx="8" fill="#2E6A86"/>
+      <text x="1044" y="726" fill="#C6CED8">Business unit D</text><rect x="1184" y="711" width="292" height="16" rx="8" fill="#FFFFFF" fill-opacity=".10"/><rect x="1184" y="711" width="192" height="16" rx="8" fill="#A94442"/>
+    </g>
+    <rect x="1044" y="750" width="235" height="27" rx="13" fill="#FFFFFF" fill-opacity=".08"/>
+    <text x="1062" y="768" fill="#8DC0D8" font-size="10" font-weight="700" letter-spacing=".8">DRILL THROUGH TO DETAIL</text>
+  </g>
+  <text x="64" y="900" fill="#6B6B6B" font-family="Arial,sans-serif" font-size="14">NDA-safe dashboard concept. Layout and interaction patterns only; no client data or product screenshot.</text>
+  <rect x="64" y="928" width="1472" height="4" rx="2" fill="#2E6A86" opacity=".65"/>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Hospital length-of-stay modeled ROI scenarios</title>
+  <desc id="description">A comparison of two modeled interventions: predictive discharge planning with a 1.11 million dollar projected annual benefit, 450 thousand dollar implementation estimate, and 146 percent modeled ROI; and pathway standardization with a 523 thousand dollar projected annual benefit, 250 thousand dollar implementation estimate, and 109 percent modeled ROI.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#F8F8F7"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="194" rx="30" fill="#1A365D"/>
+  <path d="M0 164H1600V194H0Z" fill="#1A365D"/>
+  <text x="64" y="58" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">HOSPITAL LENGTH OF STAY / BUSINESS CASE</text>
+  <text x="64" y="116" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">Two modeled paths to better capacity</text>
+  <text x="64" y="154" fill="#C6CED8" font-family="Arial,sans-serif" font-size="17">Compare projected annual benefit, implementation estimate, and modeled ROI.</text>
+  <rect x="1245" y="47" width="291" height="40" rx="20" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <text x="1270" y="73" fill="#EAF2F6" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing=".9">MODELED SCENARIOS</text>
+
+  <g font-family="Arial,sans-serif">
+    <rect x="64" y="242" width="712" height="560" rx="26" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="64" y="242" width="712" height="12" rx="6" fill="#2E6A86"/>
+    <rect x="104" y="284" width="128" height="28" rx="14" fill="#EAF2F6"/>
+    <text x="124" y="303" fill="#2E6A86" font-size="10" font-weight="700" letter-spacing="1">SCENARIO 01</text>
+    <text x="104" y="359" fill="#1A365D" font-family="Georgia,serif" font-size="27" font-weight="700">Predictive discharge planning</text>
+    <text x="104" y="392" fill="#6B6B6B" font-size="14">A hospital-wide intervention to shorten avoidable stays.</text>
+    <path d="M104 424H736" stroke="#E4E4E3"/>
+
+    <text x="104" y="471" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">PROJECTED ANNUAL BENEFIT</text>
+    <text x="104" y="530" fill="#1A365D" font-family="Georgia,serif" font-size="44" font-weight="700">$1.11M</text>
+    <rect x="104" y="553" width="632" height="18" rx="9" fill="#EAF2F6"/>
+    <rect x="104" y="553" width="632" height="18" rx="9" fill="#2E6A86"/>
+    <text x="104" y="612" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">IMPLEMENTATION ESTIMATE</text>
+    <text x="104" y="654" fill="#1A365D" font-size="24" font-weight="700">$450K</text>
+    <rect x="104" y="675" width="632" height="12" rx="6" fill="#EAF2F6"/>
+    <rect x="104" y="675" width="257" height="12" rx="6" fill="#2E6A86"/>
+    <rect x="104" y="720" width="632" height="52" rx="16" fill="#F1F9EA"/>
+    <circle cx="137" cy="746" r="10" fill="#3F7A27"/>
+    <path d="M132 746l4 4 7-9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="164" y="752" fill="#3F7A27" font-size="12" font-weight="700" letter-spacing=".8">MODELED ROI</text>
+    <text x="690" y="756" fill="#1A365D" font-size="25" font-weight="700" text-anchor="end">146%</text>
+
+    <rect x="824" y="242" width="712" height="560" rx="26" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="824" y="242" width="712" height="12" rx="6" fill="#3F7A27"/>
+    <rect x="864" y="284" width="128" height="28" rx="14" fill="#F1F9EA"/>
+    <text x="884" y="303" fill="#3F7A27" font-size="10" font-weight="700" letter-spacing="1">SCENARIO 02</text>
+    <text x="864" y="359" fill="#1A365D" font-family="Georgia,serif" font-size="27" font-weight="700">Pathway standardization</text>
+    <text x="864" y="392" fill="#6B6B6B" font-size="14">Focus on condition-and-gender care pathways.</text>
+    <path d="M864 424H1496" stroke="#E4E4E3"/>
+
+    <text x="864" y="471" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">PROJECTED ANNUAL BENEFIT</text>
+    <text x="864" y="530" fill="#1A365D" font-family="Georgia,serif" font-size="44" font-weight="700">$523K</text>
+    <rect x="864" y="553" width="632" height="18" rx="9" fill="#EAF2F6"/>
+    <rect x="864" y="553" width="298" height="18" rx="9" fill="#3F7A27"/>
+    <text x="864" y="612" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">IMPLEMENTATION ESTIMATE</text>
+    <text x="864" y="654" fill="#1A365D" font-size="24" font-weight="700">$250K</text>
+    <rect x="864" y="675" width="632" height="12" rx="6" fill="#EAF2F6"/>
+    <rect x="864" y="675" width="142" height="12" rx="6" fill="#2E6A86"/>
+    <rect x="864" y="720" width="632" height="52" rx="16" fill="#F1F9EA"/>
+    <circle cx="897" cy="746" r="10" fill="#3F7A27"/>
+    <path d="M892 746l4 4 7-9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="924" y="752" fill="#3F7A27" font-size="12" font-weight="700" letter-spacing=".8">MODELED ROI</text>
+    <text x="1450" y="756" fill="#1A365D" font-size="25" font-weight="700" text-anchor="end">109%</text>
+  </g>
+  <text x="64" y="880" fill="#6B6B6B" font-family="Arial,sans-serif" font-size="14">Illustrative scenario comparison. Benefits are modeled projections, not realized savings; figures match the case-study copy.</text>
+  <rect x="64" y="914" width="1472" height="4" rx="2" fill="#2E6A86" opacity=".65"/>
+</svg>

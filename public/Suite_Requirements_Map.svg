@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Executive Analytics Suite discovery map</title>
+  <desc id="description">An illustrative discovery map connecting stakeholder decisions and source profiling to aligned KPI definitions and a shared model.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#2E6A86"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#F8F8F7"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="192" rx="30" fill="#1A365D"/>
+  <path d="M0 162H1600V192H0Z" fill="#1A365D"/>
+  <text x="64" y="58" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">DISCOVERY / REQUIREMENTS &amp; PROFILING</text>
+  <text x="64" y="116" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">Start with the decisions, not the charts</text>
+  <text x="64" y="154" fill="#C6CED8" font-family="Arial,sans-serif" font-size="17">Profile the sources, align definitions, and shape the model around real questions.</text>
+  <rect x="1245" y="47" width="291" height="40" rx="20" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <text x="1272" y="73" fill="#EAF2F6" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing=".9">ILLUSTRATIVE / NDA-SAFE</text>
+
+  <g font-family="Arial,sans-serif">
+    <text x="64" y="250" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.6">WHO NEEDS TO DECIDE?</text>
+    <rect x="64" y="274" width="455" height="116" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="111" cy="332" r="23" fill="#EAF2F6"/><path d="M101 338v-5a10 10 0 0 1 20 0v5M106 322a5 5 0 1 1 10 0" fill="none" stroke="#2E6A86" stroke-width="2" stroke-linecap="round"/>
+    <text x="154" y="324" fill="#1A365D" font-size="17" font-weight="700">Leadership</text>
+    <text x="154" y="350" fill="#6B6B6B" font-size="13">Portfolio performance and forward view</text>
+    <rect x="64" y="410" width="455" height="116" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="111" cy="468" r="23" fill="#F5EBCB"/><path d="M101 458h20v19h-20zM105 454h12M106 464h10M106 469h7" fill="none" stroke="#245670" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="154" y="460" fill="#1A365D" font-size="17" font-weight="700">Finance</text>
+    <text x="154" y="486" fill="#6B6B6B" font-size="13">Budget, assumptions, and profitability</text>
+    <rect x="64" y="546" width="455" height="116" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <circle cx="111" cy="604" r="23" fill="#F1F9EA"/><path d="M101 611v-13l10-7 10 7v13M107 611v-7h8v7" fill="none" stroke="#3F7A27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="154" y="596" fill="#1A365D" font-size="17" font-weight="700">Operations &amp; analysts</text>
+    <text x="154" y="622" fill="#6B6B6B" font-size="13">Business-unit performance and detail</text>
+
+    <text x="1084" y="250" fill="#6B6B6B" font-size="12" font-weight="700" letter-spacing="1.6">WHAT FEEDS THE ANALYSIS?</text>
+    <rect x="1084" y="274" width="452" height="106" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="1112" y="302" width="44" height="44" rx="12" fill="#EAF2F6"/>
+    <path d="M1124 313h20v22h-20zM1120 319h4M1120 325h4M1120 331h4M1144 319h4M1144 325h4M1144 331h4" fill="none" stroke="#2E6A86" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="1174" y="319" fill="#1A365D" font-size="16" font-weight="700">SQL Server</text>
+    <text x="1174" y="344" fill="#6B6B6B" font-size="12">Transactional source systems</text>
+    <rect x="1084" y="398" width="452" height="106" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="1112" y="426" width="44" height="44" rx="12" fill="#F5EBCB"/>
+    <path d="M1121 435h26v26h-26zM1126 442h16M1126 448h16M1126 454h10" fill="none" stroke="#245670" stroke-width="1.7" stroke-linecap="round"/>
+    <text x="1174" y="443" fill="#1A365D" font-size="16" font-weight="700">Finance workbooks</text>
+    <text x="1174" y="468" fill="#6B6B6B" font-size="12">Budgets, targets, and assumptions</text>
+    <rect x="1084" y="522" width="452" height="106" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="1112" y="550" width="44" height="44" rx="12" fill="#F1F9EA"/>
+    <circle cx="1134" cy="572" r="11" fill="none" stroke="#3F7A27" stroke-width="2"/><path d="M1142 580l7 7M1128 572h12M1134 566v12" fill="none" stroke="#3F7A27" stroke-width="2" stroke-linecap="round"/>
+    <text x="1174" y="567" fill="#1A365D" font-size="16" font-weight="700">Salesforce exports</text>
+    <text x="1174" y="592" fill="#6B6B6B" font-size="12">CRM and pipeline data</text>
+
+    <path d="M519 468H581" fill="none" stroke="#2E6A86" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M1010 468H1060" fill="none" stroke="#2E6A86" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="604" y="300" width="400" height="340" rx="26" fill="#1A365D"/>
+    <text x="644" y="350" fill="#8DC0D8" font-size="12" font-weight="700" letter-spacing="1.7">DISCOVERY WORK</text>
+    <text x="644" y="397" fill="#FFFFFF" font-family="Georgia,serif" font-size="25" font-weight="700">Build a shared brief</text>
+    <g font-size="14">
+      <circle cx="655" cy="447" r="13" fill="#2E6A86"/><text x="651" y="452" fill="#FFFFFF" font-size="11" font-weight="700">1</text>
+      <text x="680" y="452" fill="#EAF2F6">Profile quality and join keys</text>
+      <circle cx="655" cy="495" r="13" fill="#3F7A27"/><text x="651" y="500" fill="#FFFFFF" font-size="11" font-weight="700">2</text>
+      <text x="680" y="500" fill="#EAF2F6">Clarify definitions with owners</text>
+      <circle cx="655" cy="543" r="13" fill="#2E6A86"/><text x="651" y="548" fill="#FFFFFF" font-size="11" font-weight="700">3</text>
+      <text x="680" y="548" fill="#EAF2F6">Map decisions to data and logic</text>
+    </g>
+    <path d="M644 580H964" stroke="#FFFFFF" stroke-opacity=".16"/>
+    <text x="644" y="610" fill="#C6CED8" font-size="12">A trusted model starts with shared meaning.</text>
+
+    <rect x="64" y="722" width="1472" height="112" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <text x="96" y="766" fill="#245670" font-size="11" font-weight="700" letter-spacing="1.4">OUTCOME</text>
+    <text x="96" y="801" fill="#1A365D" font-size="20" font-weight="700">A decision-aligned brief for the model, measures, and report.</text>
+    <rect x="1170" y="752" width="322" height="45" rx="22" fill="#F1F9EA"/>
+    <text x="1200" y="780" fill="#3F7A27" font-size="11" font-weight="700" letter-spacing=".9">NO SYNTHETIC QUALITY SCORES</text>
+  </g>
+  <text x="64" y="902" fill="#6B6B6B" font-family="Arial,sans-serif" font-size="14">Illustrative discovery map, not a screenshot. Source and stakeholder types reflect the case-study brief.</text>
+  <rect x="64" y="929" width="1472" height="4" rx="2" fill="#2E6A86" opacity=".65"/>
+</svg>

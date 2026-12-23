@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title description">
+  <title id="title">Executive Analytics Suite conceptual model</title>
+  <desc id="description">An illustrative star-schema concept with one central fact area and shared time, organization, account, and geography dimensions. It does not claim to show the production schema.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1A365D" stroke-opacity=".035"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" rx="30" fill="#F8F8F7"/>
+  <rect width="1600" height="1000" rx="30" fill="url(#grid)"/>
+  <rect width="1600" height="192" rx="30" fill="#1A365D"/>
+  <path d="M0 162H1600V192H0Z" fill="#1A365D"/>
+  <text x="64" y="58" fill="#8DC0D8" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">SEMANTIC MODEL / CONCEPTUAL SCHEMA</text>
+  <text x="64" y="116" fill="#FFFFFF" font-family="Georgia,serif" font-size="40" font-weight="700">Model once, analyze from many angles</text>
+  <text x="64" y="154" fill="#C6CED8" font-family="Arial,sans-serif" font-size="17">A shared fact-and-dimension pattern keeps measures and filters understandable.</text>
+  <rect x="1245" y="47" width="291" height="40" rx="20" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <text x="1270" y="73" fill="#EAF2F6" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing=".9">ILLUSTRATIVE / NDA-SAFE</text>
+
+  <g fill="none" stroke="#AAB5C4" stroke-width="3" opacity=".8">
+    <path d="M800 360V454"/>
+    <path d="M470 520H600"/>
+    <path d="M1000 520H1130"/>
+    <path d="M800 586V704"/>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <rect x="655" y="248" width="290" height="112" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="655" y="248" width="290" height="8" rx="4" fill="#2E6A86"/>
+    <text x="685" y="289" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">SHARED DIMENSION</text>
+    <text x="685" y="326" fill="#1A365D" font-size="22" font-weight="700">Time</text>
+    <text x="685" y="347" fill="#6B6B6B" font-size="12">Period-aware analysis</text>
+
+    <rect x="180" y="464" width="290" height="112" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="180" y="464" width="290" height="8" rx="4" fill="#3F7A27"/>
+    <text x="210" y="505" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">SHARED DIMENSION</text>
+    <text x="210" y="542" fill="#1A365D" font-size="22" font-weight="700">Organization</text>
+    <text x="210" y="563" fill="#6B6B6B" font-size="12">Business unit and function</text>
+
+    <rect x="1130" y="464" width="290" height="112" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="1130" y="464" width="290" height="8" rx="4" fill="#965B00"/>
+    <text x="1160" y="505" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">SHARED DIMENSION</text>
+    <text x="1160" y="542" fill="#1A365D" font-size="22" font-weight="700">Account</text>
+    <text x="1160" y="563" fill="#6B6B6B" font-size="12">Customer and pipeline context</text>
+
+    <rect x="655" y="704" width="290" height="112" rx="20" fill="#FFFFFF" stroke="#E4E4E3"/>
+    <rect x="655" y="704" width="290" height="8" rx="4" fill="#A94442"/>
+    <text x="685" y="745" fill="#6B6B6B" font-size="11" font-weight="700" letter-spacing="1.2">SHARED DIMENSION</text>
+    <text x="685" y="782" fill="#1A365D" font-size="22" font-weight="700">Geography</text>
+    <text x="685" y="803" fill="#6B6B6B" font-size="12">Regional comparison</text>
+
+    <rect x="600" y="454" width="400" height="132" rx="24" fill="#1A365D"/>
+    <rect x="600" y="454" width="400" height="10" rx="5" fill="#2E6A86"/>
+    <text x="640" y="497" fill="#8DC0D8" font-size="11" font-weight="700" letter-spacing="1.4">CENTRAL FACT AREA</text>
+    <text x="640" y="541" fill="#FFFFFF" font-family="Georgia,serif" font-size="25" font-weight="700">Business activity</text>
+    <text x="640" y="568" fill="#C6CED8" font-size="13">Events and numeric measures to analyze</text>
+
+    <rect x="1010" y="722" width="410" height="74" rx="18" fill="#F1F9EA"/>
+    <text x="1040" y="753" fill="#3F7A27" font-size="11" font-weight="700" letter-spacing="1">MODEL RULE</text>
+    <text x="1040" y="779" fill="#1A365D" font-size="14" font-weight="700">Use deliberate, one-way filter paths.</text>
+  </g>
+  <text x="64" y="902" fill="#6B6B6B" font-family="Arial,sans-serif" font-size="14">Conceptual schema illustration, not a screenshot or claim about the exact production table design.</text>
+  <rect x="64" y="929" width="1472" height="4" rx="2" fill="#2E6A86" opacity=".65"/>
+</svg>
